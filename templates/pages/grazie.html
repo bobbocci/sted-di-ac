@@ -12,3 +12,9 @@
   </div>
 </section>
 {% endblock %}
+{% block scripts %}
+<script>
+window.dataLayer = window.dataLayer || [];
+dataLayer.push({ event: 'generate_lead', metodo: 'form_preventivo' });
+</script>
+{% endblock %}

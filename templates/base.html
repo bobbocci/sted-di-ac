@@ -1,6 +1,19 @@
 <!doctype html>
 <html lang="it">
 <head>
+{% if site.gtm_id and not preview %}
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+// Consent Mode v2: tutto negato finché il banner cookie non registra il consenso
+gtag('consent', 'default', {
+  ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+  analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted',
+  wait_for_update: 500
+});
+</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ site.gtm_id }}');</script>
+{% endif %}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{% block title %}{% endblock %}</title>
@@ -47,6 +60,7 @@
 {% block head %}{% endblock %}
 </head>
 <body>
+{% if site.gtm_id and not preview %}<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ site.gtm_id }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>{% endif %}
 {% if preview %}<div class="preview-bar">Anteprima per revisione dei testi: le parti evidenziate sono da completare o confermare. Il form non invia.</div>{% endif %}
 <header class="site-header">
   <div class="wrap header-row">
@@ -106,6 +120,16 @@
   var b = document.getElementById('nav-toggle'), n = document.getElementById('nav');
   if (b && n) b.addEventListener('click', function () {
     var open = n.classList.toggle('open'); b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  // Eventi per GTM: telefono e WhatsApp
+  window.dataLayer = window.dataLayer || [];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    var pos = a.closest('.mobile-bar') ? 'barra_mobile' : a.closest('footer') ? 'footer' : a.closest('header') ? 'header' : 'pagina';
+    if (h.indexOf('tel:') === 0) dataLayer.push({ event: 'click_to_call', numero: h.slice(4), posizione: pos });
+    else if (h.indexOf('https://wa.me/') === 0) dataLayer.push({ event: 'click_whatsapp', posizione: pos });
   });
 })();
 </script>
