@@ -39,7 +39,8 @@
     "addressRegion": "RM",
     "addressCountry": "IT"
   },
-  "areaServed": "IT"
+  "areaServed": "IT",
+  "vatID": "IT{{ site.piva }}"
 }
 </script>
 {% block head %}{% endblock %}
@@ -88,7 +89,7 @@
       </div>
     </div>
     <div class="footer-legal">
-      <span>© {{ anno }} {{ site.nome }} · P.IVA <span class="todo">{{ site.piva }}</span></span>
+      <span>© {{ anno }} {{ site.nome }} · P.IVA <span class="mono">{{ site.piva }}</span></span>
       <a href="{{ url('privacy/') }}">Privacy e cookie</a>
     </div>
   </div>
