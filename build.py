@@ -87,7 +87,7 @@ def main() -> None:
         dest = OUT / path / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(html, encoding="utf-8")
-        noindex = 'name="robots" content="noindex' in html
+        noindex = path in {"grazie/", "404/", "privacy/"}  # mai in sitemap
         pages.append((path, noindex))
 
     # File statici (CSS, immagini) e, solo in produzione, i file PHP e di configurazione server
@@ -106,10 +106,12 @@ def main() -> None:
             f"{urls}\n</urlset>\n",
             encoding="utf-8",
         )
-        (OUT / "robots.txt").write_text(
-            f"User-agent: *\nAllow: /\n\nSitemap: {SITE['dominio']}/sitemap.xml\n",
-            encoding="utf-8",
+        robots = (
+            f"User-agent: *\nAllow: /\n\nSitemap: {SITE['dominio']}/sitemap.xml\n"
+            if SITE.get("online")
+            else "User-agent: *\nDisallow: /\n"
         )
+        (OUT / "robots.txt").write_text(robots, encoding="utf-8")
 
     print(f"{len(pages)} pagine generate in {OUT.name}/")
 

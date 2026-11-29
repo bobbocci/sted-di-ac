@@ -15,6 +15,10 @@ Sito statico generato con Python + Jinja2. Nessun database: su Aruba vanno solo 
 
 Le parti tra `<span class="todo">` sono segnaposto da completare con Ambra: nell'anteprima appaiono evidenziate in giallo.
 
+## Prima del lancio: `online`
+
+In `site.json` il campo `"online": false` mette `noindex` su tutte le pagine e blocca i motori di ricerca in `robots.txt`. Va lasciato così finché il sito è in revisione. Al lancio mettilo a `true`: le pagine tornano indicizzabili e la sitemap si popola.
+
 ## Generare il sito in locale
 
 ```bash

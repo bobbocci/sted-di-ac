@@ -1,4 +1,5 @@
 {
+  "online": false,
   "nome": "STED di AC",
   "dominio": "https://www.stedportodiroma.it",
   "titolare": "Ambra [cognome]",
@@ -17,10 +18,25 @@
   "piva": "[P.IVA]",
   "orari": "[orari di apertura]",
   "nav": [
-    {"label": "Pratiche nautiche", "path": "pratiche-nautiche/"},
-    {"label": "Professionisti", "path": "professionisti/"},
-    {"label": "Consulenza legale", "path": "consulenza-legale/"},
-    {"label": "Chi siamo", "path": "chi-siamo/"},
-    {"label": "Contatti", "path": "contatti/"}
+    {
+      "label": "Pratiche nautiche",
+      "path": "pratiche-nautiche/"
+    },
+    {
+      "label": "Professionisti",
+      "path": "professionisti/"
+    },
+    {
+      "label": "Consulenza legale",
+      "path": "consulenza-legale/"
+    },
+    {
+      "label": "Chi siamo",
+      "path": "chi-siamo/"
+    },
+    {
+      "label": "Contatti",
+      "path": "contatti/"
+    }
   ]
 }

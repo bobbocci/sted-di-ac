@@ -6,7 +6,7 @@
 <title>{% block title %}{% endblock %}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="{% block description %}{% endblock %}">
-{% block robots %}<meta name="robots" content="{{ 'noindex, nofollow' if preview else 'index, follow' }}">{% endblock %}
+{% if preview or not site.online %}<meta name="robots" content="noindex, nofollow">{% else %}{% block robots %}<meta name="robots" content="index, follow">{% endblock %}{% endif %}
 
 <link rel="canonical" href="{{ canonical }}">
 <meta property="og:type" content="website">
