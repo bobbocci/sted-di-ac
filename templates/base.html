@@ -40,6 +40,7 @@
     "addressCountry": "IT"
   },
   "areaServed": "IT",
+  "founder": {"@type": "Person", "name": "{{ site.titolare }}"},
   "vatID": "IT{{ site.piva }}"
 }
 </script>
@@ -89,7 +90,7 @@
       </div>
     </div>
     <div class="footer-legal">
-      <span>© {{ anno }} {{ site.nome }} · P.IVA <span class="mono">{{ site.piva }}</span></span>
+      <span>© {{ anno }} {{ site.nome }} di {{ site.titolare }} · P.IVA <span class="mono">{{ site.piva }}</span></span>
       <a href="{{ url('privacy/') }}">Privacy e cookie</a>
     </div>
   </div>
