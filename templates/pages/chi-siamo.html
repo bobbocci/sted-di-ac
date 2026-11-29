@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Chi siamo | {{ site.nome }}{% endblock %}
+{% block description %}{{ site.nome }} è uno Sportello Telematico del Diportista autorizzato (cod. {{ site.codice_sted }}) con sede al Porto Turistico di Roma, guidato da un avvocato. Solo pratiche nautiche.{% endblock %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Percorso"><a href="{{ url('') }}">Home</a><span>/</span><span>Chi siamo</span></nav>
+    <h1>Lo sportello delle pratiche nautiche al Porto di Roma</h1>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap hero-grid">
+    <div class="prose">
+      <p class="lead">{{ site.nome }} è uno studio abilitato come Sportello Telematico del Diportista dal Ministero delle Infrastrutture e dei Trasporti, guidato da {{ site.titolare }}.</p>
+      <p>Ci occupiamo solo di nautica. Abbiamo sede al Porto Turistico di Roma e seguiamo diportisti, cantieri, broker e società di charter in tutta Italia.</p>
+      <p>Ambra è avvocato: quando una pratica tocca contratti, vincoli o contestazioni, chi la segue sa già come tutelarti.</p>
+      <p><span class="todo">Da inserire: foto di Ambra, anni di attività, breve storia dello studio, recensioni.</span></p>
+    </div>
+    <aside class="scheda" aria-label="Autorizzazioni">
+      <div class="scheda-head"><span class="flag" aria-hidden="true"></span>Autorizzazioni</div>
+      <dl>
+        <dt>STED</dt><dd class="mono">{{ site.codice_sted }}</dd>
+        <dt>Rilasciata da</dt><dd>Ministero delle Infrastrutture e dei Trasporti</dd>
+        <dt>Titolare</dt><dd>{{ site.titolare }}</dd>
+        <dt>Avvocato</dt><dd>Ordine di <span class="todo">[Ordine]</span></dd>
+        <dt>PEC</dt><dd class="mono">{{ site.pec }}</dd>
+      </dl>
+      <div class="scheda-foot">Gli sportelli abilitati sono nell'elenco pubblicato dal Ministero.</div>
+    </aside>
+  </div>
+</section>
+
+{% include "_cta.html" %}
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Passaggio di proprietà barca, a Roma e in tutta Italia | {{ site.nome }}{% endblock %}
+{% block description %}Passaggio di proprietà di imbarcazioni e navi da diporto tramite STED autorizzato: verifica documenti, trascrizione nell'ATCN e consulenza legale. Preventivo su misura.{% endblock %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Percorso"><a href="{{ url('') }}">Home</a><span>/</span><a href="{{ url('pratiche-nautiche/') }}">Pratiche nautiche</a><span>/</span><span>Passaggio di proprietà</span></nav>
+    <h1>Passaggio di proprietà della barca, senza code e senza sorprese</h1>
+    <p class="lead">Quando compri o vendi un'imbarcazione iscritta, il passaggio va trascritto nell'Archivio telematico centrale (ATCN). Come sportello autorizzato lo facciamo noi, dalla verifica dei documenti alla licenza intestata al nuovo proprietario.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="wrap two-col">
+    <div class="content">
+      <section>
+        <h2>A chi serve</h2>
+        <ul class="checklist">
+          <li>Privati che comprano o vendono una barca usata</li>
+          <li>Eredi che devono intestarsi un'unità</li>
+          <li>Società, anche a fine leasing</li>
+          <li>Broker che seguono la compravendita per un cliente</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Documenti necessari</h2>
+        <p>In genere servono questi documenti. Prima di iniziare ti confermiamo l'elenco esatto per il tuo caso.</p>
+        <ul class="checklist">
+          <li>Documento d'identità e codice fiscale di venditore e acquirente</li>
+          <li>Atto di vendita con firma autenticata</li>
+          <li>Licenza di navigazione</li>
+          <li>Certificato di sicurezza</li>
+          <li>Per le società, visura camerale</li>
+        </ul>
+        <p><span class="todo">Elenco da validare con Ambra.</span></p>
+      </section>
+
+      <section>
+        <h2>Costi e tempi</h2>
+        <p>Non esiste un prezzo unico. Il costo dipende dal tipo di unità, dalla sua provenienza, dal tipo di atto e da eventuali vincoli iscritti. Anche i tempi variano con la completezza dei documenti. Per questo ti facciamo un preventivo prima di iniziare.</p>
+      </section>
+
+      <div class="note">
+        <h3>Prima di comprare una barca usata</h3>
+        <ul class="checklist">
+          <li>Chiedi un estratto ATCN: mostra proprietari e annotazioni dell'unità</li>
+          <li>Verifica che non ci siano fermi amministrativi o ipoteche</li>
+          <li>Controlla che il motore a bordo corrisponda a quello della licenza</li>
+        </ul>
+      </div>
+
+      <section>
+        <h2>Quando serve l'avvocato</h2>
+        <p>La titolare è avvocato. Se la compravendita ha un punto delicato, la consulenza legale è già nello stesso ufficio:</p>
+        <ul class="checklist">
+          <li>Contratto di compravendita da scrivere o da rivedere</li>
+          <li>Ipoteche, fermi o altri vincoli sull'unità</li>
+          <li>Successioni ed eredità</li>
+          <li>Contestazioni tra venditore e acquirente</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Domande frequenti</h2>
+        <div class="faq">
+          <details><summary>Devo venire in ufficio?</summary><div class="answer"><p>Non sempre. Molte pratiche si gestiscono a distanza. Ti diciamo noi se serve un passaggio in sede, ad esempio per l'autentica della firma.</p></div></details>
+          <details><summary>La barca è ancora nei vecchi registri cartacei: cambia qualcosa?</summary><div class="answer"><p>Alla prima pratica l'unità viene inserita nell'archivio telematico nazionale. Ce ne occupiamo noi insieme al passaggio di proprietà.</p></div></details>
+          <details><summary>Si può fare il passaggio di un natante?</summary><div class="answer"><p>I natanti non sono iscritti nei registri, quindi non c'è trascrizione. Basta una scrittura privata, che possiamo aiutarti a redigere.</p></div></details>
+        </div>
+      </section>
+    </div>
+
+    <aside class="aside">
+      <div class="scheda">
+        <div class="scheda-head"><span class="flag" aria-hidden="true"></span>Preventivo</div>
+        <div style="padding:1.1rem;display:grid;gap:.9rem">
+          <p>Dicci tipo di unità, lunghezza e se compri o vendi. Ti rispondiamo con costi e tempi.</p>
+          <a class="btn btn-q" href="{{ url('contatti/') }}?pratica=passaggio">Chiedi un preventivo</a>
+          <a class="btn btn-line" href="https://wa.me/{{ site.whatsapp }}">WhatsApp</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+{% set cta_title = "Stai comprando o vendendo una barca?" %}
+{% include "_cta.html" %}
+{% endblock %}

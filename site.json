@@ -1,0 +1,26 @@
+{
+  "nome": "STED di AC",
+  "dominio": "https://www.stedportodiroma.it",
+  "titolare": "Ambra [cognome]",
+  "codice_sted": "AGRM197801",
+  "indirizzo": "Lungomare Duca degli Abruzzi 84, int. 833",
+  "cap": "00121",
+  "citta": "Roma",
+  "zona": "Porto Turistico di Roma, Ostia",
+  "cellulare": "338 393 6417",
+  "cellulare_tel": "+393383936417",
+  "fisso": "06 7978 8739",
+  "fisso_tel": "+390679788739",
+  "whatsapp": "393383936417",
+  "email": "[email da ricevere]",
+  "pec": "stediac@namirialpec.it",
+  "piva": "[P.IVA]",
+  "orari": "[orari di apertura]",
+  "nav": [
+    {"label": "Pratiche nautiche", "path": "pratiche-nautiche/"},
+    {"label": "Professionisti", "path": "professionisti/"},
+    {"label": "Consulenza legale", "path": "consulenza-legale/"},
+    {"label": "Chi siamo", "path": "chi-siamo/"},
+    {"label": "Contatti", "path": "contatti/"}
+  ]
+}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Richiesta inviata | {{ site.nome }}{% endblock %}
+{% block description %}La tua richiesta di preventivo è stata inviata.{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block main %}
+<section class="section">
+  <div class="wrap prose">
+    <span class="eyebrow"><span class="flag" aria-hidden="true"></span>Richiesta inviata</span>
+    <h1>Grazie, abbiamo ricevuto la tua richiesta</h1>
+    <p class="lead">Ti ricontattiamo con il preventivo per la tua pratica. Se è urgente, chiamaci al <a href="tel:{{ site.fisso_tel }}">{{ site.fisso }}</a>.</p>
+    <div class="btn-row"><a class="btn btn-line" href="{{ url('') }}">Torna alla home</a></div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+name: Deploy su Aruba
+
+on:
+  # Per ora solo manuale (Actions > Deploy su Aruba > Run workflow).
+  # Dopo la revisione di Ambra e la configurazione dei secrets, togli il # dalle due righe
+  # sotto per pubblicare automaticamente a ogni push su main.
+  # push:
+  #   branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Genera il sito
+        run: |
+          pip install -r requirements.txt
+          python build.py
+
+      - name: Carica via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ftplnx02.aruba.it
+          protocol: ftps
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: ${{ vars.FTP_SERVER_DIR }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            config.php
+            config.example.php

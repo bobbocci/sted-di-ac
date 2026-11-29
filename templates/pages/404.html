@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Pagina non trovata | {{ site.nome }}{% endblock %}
+{% block description %}La pagina cercata non esiste.{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, follow">{% endblock %}
+{% block main %}
+<section class="section">
+  <div class="wrap prose">
+    <span class="eyebrow"><span class="flag" aria-hidden="true"></span>Errore 404</span>
+    <h1>Questa pagina non esiste</h1>
+    <p class="lead">Forse il link è cambiato. Dalla home trovi tutte le pratiche, oppure chiamaci al {{ site.fisso }}.</p>
+    <div class="btn-row"><a class="btn btn-q" href="/">Vai alla home</a></div>
+  </div>
+</section>
+{% endblock %}

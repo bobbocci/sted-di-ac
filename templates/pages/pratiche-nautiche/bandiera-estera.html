@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Immatricolazione barca con bandiera polacca ed estera | {{ site.nome }}{% endblock %}
+{% block description %}Immatricolazione della barca con bandiera polacca, di un altro Paese UE o extra UE, e cancellazione dall'archivio italiano. Pratica seguita da uno STED guidato da un avvocato.{% endblock %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Percorso"><a href="{{ url('') }}">Home</a><span>/</span><a href="{{ url('pratiche-nautiche/') }}">Pratiche nautiche</a><span>/</span><span>Bandiera estera</span></nav>
+    <h1>Immatricolare la barca con bandiera polacca o di un altro Paese</h1>
+    <p class="lead">La bandiera polacca è oggi una delle scelte più richieste dai diportisti italiani. Ti aiutiamo a capire se fa per te e seguiamo la pratica, compresa la parte sul registro italiano quando la barca ne proviene.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="wrap two-col">
+    <div class="content">
+      <section>
+        <h2>Quali bandiere</h2>
+        <ul class="checklist">
+          <li>Polonia, la più richiesta</li>
+          <li>Altri Paesi dell'Unione europea</li>
+          <li>Paesi extra UE</li>
+        </ul>
+        <p><span class="todo">Da confermare con Ambra: quali registri esteri segue direttamente e per quali si appoggia a partner.</span></p>
+      </section>
+
+      <section>
+        <h2>Come si svolge</h2>
+        <p>Una pratica di bandiera estera ha di solito due parti. Se la barca è iscritta in Italia, va prima chiuso il rapporto con il registro italiano. Poi si procede con l'iscrizione nel registro del nuovo Paese.</p>
+        <ul class="checklist">
+          <li>Verifica della situazione dell'unità e dei documenti</li>
+          <li>Nulla osta alla dismissione di bandiera e cancellazione dall'archivio italiano (ATCN), tramite il nostro sportello</li>
+          <li>Preparazione della documentazione per il registro estero</li>
+          <li>Iscrizione nel nuovo registro e rilascio dei documenti di bordo</li>
+        </ul>
+        <p><span class="todo">Da completare con Ambra: passaggi, documenti e tempi tipici per la Polonia.</span></p>
+      </section>
+
+      <div class="note">
+        <h3>Prima di scegliere una bandiera estera</h3>
+        <p>Cambiare bandiera cambia le regole che si applicano alla barca e a chi la conduce: documenti a bordo, requisiti di sicurezza, abilitazioni, uso commerciale. Ne parliamo prima di iniziare, così scegli sapendo cosa comporta.</p>
+      </div>
+
+      <section>
+        <h2>Perché farla con noi</h2>
+        <p>La dismissione dal registro italiano passa da uno sportello STED, e noi lo siamo. La titolare è avvocato: le implicazioni legali della scelta le valuti con la stessa persona che segue la pratica.</p>
+      </section>
+
+      <section>
+        <h2>Domande frequenti</h2>
+        <div class="faq">
+          <details><summary>Posso tenere la barca in Italia con bandiera polacca?</summary><div class="answer"><p><span class="todo">Risposta da scrivere con Ambra.</span></p></div></details>
+          <details><summary>Serve essere residenti all'estero?</summary><div class="answer"><p><span class="todo">Risposta da scrivere con Ambra.</span></p></div></details>
+          <details><summary>Posso tornare in seguito alla bandiera italiana?</summary><div class="answer"><p><span class="todo">Risposta da scrivere con Ambra.</span></p></div></details>
+        </div>
+      </section>
+    </div>
+
+    <aside class="aside">
+      <div class="scheda">
+        <div class="scheda-head"><span class="flag" aria-hidden="true"></span>Valutiamo il tuo caso</div>
+        <div style="padding:1.1rem;display:grid;gap:.9rem">
+          <p>Dicci che barca hai, dove è iscritta oggi e quale bandiera ti interessa.</p>
+          <a class="btn btn-q" href="{{ url('contatti/') }}?pratica=bandiera">Chiedi un preventivo</a>
+          <a class="btn btn-line" href="https://wa.me/{{ site.whatsapp }}">WhatsApp</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+{% set cta_title = "Stai valutando la bandiera polacca?" %}
+{% include "_cta.html" %}
+{% endblock %}

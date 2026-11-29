@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Pratiche nautiche STED al Porto di Roma | {{ site.nome }}{% endblock %}
+{% block description %}Passaggi di proprietà, immatricolazioni anche con bandiera estera, licenze e pratiche per il noleggio. Sportello STED autorizzato al Porto Turistico di Roma, guidato da un avvocato. Preventivo su misura.{% endblock %}
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Cos'è uno STED?", "acceptedAnswer": {"@type": "Answer", "text": "Lo STED è lo Sportello Telematico del Diportista: lo sportello autorizzato dal Ministero attraverso cui si lavorano online le pratiche delle unità da diporto iscritte nell'Archivio telematico centrale (ATCN)."}},
+    {"@type": "Question", "name": "Posso fare la pratica a distanza se non sono a Roma?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Gestiamo pratiche da tutta Italia: documenti e firme si scambiano a distanza e ti diciamo noi se serve un passaggio in ufficio."}},
+    {"@type": "Question", "name": "Quanto costa una pratica e quanto ci vuole?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende dal tipo di pratica, dall'unità e dalla documentazione disponibile. Per questo facciamo sempre un preventivo personalizzato prima di iniziare."}}
+  ]
+}
+</script>
+{% endblock %}
+{% block main %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="flag" aria-hidden="true"></span>Porto Turistico di Roma · tutta Italia</span>
+      <h1>Le pratiche della tua barca, seguite da chi conosce la legge.</h1>
+      <p class="lead">Siamo uno Sportello Telematico del Diportista autorizzato dal Ministero. Ci occupiamo solo di nautica: passaggi di proprietà, immatricolazioni anche con bandiera estera, pratiche per il noleggio. La titolare è avvocato e segue le pratiche in prima persona.</p>
+      <div class="btn-row">
+        <a class="btn btn-q" href="{{ url('contatti/') }}">Chiedi un preventivo</a>
+        <a class="btn btn-line" href="https://wa.me/{{ site.whatsapp }}">Scrivici su WhatsApp</a>
+      </div>
+    </div>
+    <aside class="scheda" aria-label="Dati dello sportello">
+      <div class="scheda-head"><span class="flag" aria-hidden="true"></span>Sportello Telematico del Diportista</div>
+      <dl>
+        <dt>Codice</dt><dd class="mono">{{ site.codice_sted }}</dd>
+        <dt>Autorizzato</dt><dd>Ministero delle Infrastrutture e dei Trasporti</dd>
+        <dt>Titolare</dt><dd>{{ site.titolare }}, avvocato</dd>
+        <dt>Sede</dt><dd>Porto Turistico di Roma, int. 833</dd>
+        <dt>Operiamo</dt><dd>In tutta Italia, anche a distanza</dd>
+      </dl>
+      <div class="scheda-foot">La bandiera gialla è la "Q" del codice internazionale dei segnali: la nave chiede libera pratica.</div>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="servizi">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Pratiche nautiche</span>
+      <h2>Tutto quello che passa dallo sportello del diportista</h2>
+      <p class="lead">Dalla compravendita alla cancellazione, lavoriamo le pratiche direttamente sul sistema telematico del Ministero.</p>
+    </div>
+    <div class="cards">
+      <a class="card" href="{{ url('pratiche-nautiche/passaggio-di-proprieta/') }}">
+        <span class="tag">Compravendita</span>
+        <h3>Passaggio di proprietà</h3>
+        <p>Hai comprato o venduto una barca? Verifichiamo i documenti e trascriviamo il passaggio nell'archivio nazionale.</p>
+        <span class="more">Come funziona</span>
+      </a>
+      <a class="card featured" href="{{ url('pratiche-nautiche/bandiera-estera/') }}">
+        <span class="tag">La più richiesta</span>
+        <h3>Bandiera estera</h3>
+        <p>Immatricolazione con bandiera polacca, di un altro Paese europeo o extra UE: ti seguiamo in tutta la pratica.</p>
+        <span class="more">Scopri la pratica</span>
+      </a>
+      <div class="card">
+        <span class="tag">Registro</span>
+        <h3>Immatricolazione</h3>
+        <p>Barca nuova o usata da registrare: iscrizione nell'Archivio telematico centrale e rilascio della licenza di navigazione.</p>
+      </div>
+      <a class="card" href="{{ url('professionisti/') }}">
+        <span class="tag">Charter</span>
+        <h3>Noleggio e uso commerciale</h3>
+        <p>Conversione dell'unità da diporto a uso commerciale, anche per il privato che vuole fare charter.</p>
+        <span class="more">Servizi per il noleggio</span>
+      </a>
+      <a class="card" href="{{ url('consulenza-legale/') }}">
+        <span class="tag">Legale</span>
+        <h3>Consulenza legale nautica</h3>
+        <p>Contratti di compravendita, contestazioni, casi complessi: la titolare è avvocato e si occupa solo di nautica.</p>
+        <span class="more">La consulenza</span>
+      </a>
+      <a class="card" href="{{ url('pratiche-nautiche/') }}">
+        <span class="tag">Documenti</span>
+        <h3>Licenze, VHF e altre pratiche</h3>
+        <p>Licenza di navigazione e duplicati, certificato di sicurezza, radio VHF, cancellazioni, estratti ATCN.</p>
+        <span class="more">Tutte le pratiche</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Come lavoriamo</span>
+      <h2>Dalla prima domanda ai documenti in mano</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Ci racconti cosa ti serve</h3><p>Ci scrivi, ci chiami o passi in ufficio. Bastano le foto dei documenti che hai.</p></li>
+      <li><h3>Ricevi il preventivo</h3><p>Controlliamo che sia tutto in regola e ti diciamo costi e tempi della tua pratica, prima di iniziare.</p></li>
+      <li><h3>Lavoriamo la pratica</h3><p>La presentiamo sullo sportello telematico e ti avvisiamo quando i documenti sono pronti.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Perché sceglierci</span>
+      <h2>Uno sportello specializzato, con un avvocato dentro</h2>
+    </div>
+    <div class="points">
+      <div class="point"><span class="flag" aria-hidden="true"></span><div><h3>Solo nautica</h3><p>Non facciamo pratiche auto. Ci occupiamo esclusivamente di pratiche nautiche, ogni giorno.</p></div></div>
+      <div class="point"><span class="flag" aria-hidden="true"></span><div><h3>Un avvocato, non solo un'agenzia</h3><p>Chi segue la tua pratica è anche avvocato: se la situazione si complica, la consulenza legale è già dentro il servizio.</p></div></div>
+      <div class="point"><span class="flag" aria-hidden="true"></span><div><h3>Sede in porto</h3><p>Siamo al Porto Turistico di Roma, dove molti dei nostri clienti tengono la barca.</p></div></div>
+      <div class="point"><span class="flag" aria-hidden="true"></span><div><h3>Da tutta Italia</h3><p>Gestiamo le pratiche anche a distanza, ovunque si trovi la tua barca.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section on-navy">
+  <div class="wrap split">
+    <div class="section-head" style="margin:0">
+      <span class="eyebrow">Per i professionisti</span>
+      <h2>Cantieri, broker e flotte charter</h2>
+      <p class="lead">Servizi dedicati a chi lavora con le barche, con pratiche ricorrenti da gestire senza intoppi.</p>
+      <div class="btn-row"><a class="btn btn-q" href="{{ url('professionisti/') }}">Servizi per i professionisti</a></div>
+    </div>
+    <ul class="list-ruled">
+      <li><strong>Noleggio e locazione</strong><span>Pratica amministrativa per convertire l'unità da diporto a uso commerciale.</span></li>
+      <li><strong>Cantieri</strong><span>Perfezionamento attivo e pratiche doganali.</span></li>
+      <li><strong>Broker</strong><span>Passaggi di proprietà per le compravendite che intermedi.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Domande frequenti</span>
+      <h2>Prima di chiamarci</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Cos'è uno STED?</summary><div class="answer"><p>Lo STED è lo Sportello Telematico del Diportista: lo sportello autorizzato dal Ministero attraverso cui si lavorano online le pratiche delle unità da diporto iscritte nell'Archivio telematico centrale (ATCN). Dal 2021 queste pratiche passano esclusivamente dagli STED.</p></div></details>
+      <details><summary>Posso immatricolare la barca con bandiera polacca?</summary><div class="answer"><p>Sì, ed è oggi una delle richieste più frequenti. Valutiamo insieme la tua situazione e ti seguiamo nella pratica, compresi i passaggi sul registro italiano se la barca ne proviene.</p><p><span class="todo">Da completare con Ambra: requisiti principali e cosa gestisce lo sportello.</span></p></div></details>
+      <details><summary>Quanto costa una pratica e quanto ci vuole?</summary><div class="answer"><p>Dipende dal tipo di pratica, dall'unità e dalla documentazione disponibile. Per questo facciamo sempre un preventivo personalizzato prima di iniziare, con costi e tempi della tua pratica.</p></div></details>
+      <details><summary>Posso fare tutto a distanza se non sono a Roma?</summary><div class="answer"><p>Sì. Gestiamo pratiche da tutta Italia: documenti e firme si scambiano a distanza e ti diciamo noi se serve un passaggio in ufficio.</p></div></details>
+      <details><summary>Voglio noleggiare la mia barca: cosa devo fare?</summary><div class="answer"><p>Serve una pratica amministrativa per destinare l'unità a uso commerciale. La seguiamo anche per i privati che vogliono iniziare a fare charter.</p></div></details>
+    </div>
+  </div>
+</section>
+
+{% include "_cta.html" %}
+{% endblock %}

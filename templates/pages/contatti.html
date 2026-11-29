@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Contatti e preventivo | {{ site.nome }}{% endblock %}
+{% block description %}Chiedi un preventivo per la tua pratica nautica: {{ site.nome }}, {{ site.indirizzo }}, {{ site.zona }}. Telefono {{ site.fisso }}, WhatsApp {{ site.cellulare }}.{% endblock %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Percorso"><a href="{{ url('') }}">Home</a><span>/</span><span>Contatti</span></nav>
+    <h1>Chiedi un preventivo</h1>
+    <p class="lead">Scrivici cosa ti serve e che barca hai. Ti rispondiamo con costi e tempi della tua pratica.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap two-col">
+    <form class="form" id="preventivo" method="post" action="{{ url('invia.php') }}" novalidate>
+      <div class="form-row">
+        <div class="field"><label for="f-nome">Nome e cognome</label><input id="f-nome" name="nome" autocomplete="name" required></div>
+        <div class="field"><label for="f-tel">Telefono</label><input id="f-tel" name="telefono" type="tel" autocomplete="tel" required></div>
+      </div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field">
+        <label for="f-pratica">Pratica</label>
+        <select id="f-pratica" name="pratica">
+          <option value="passaggio">Passaggio di proprietà</option>
+          <option value="bandiera">Bandiera estera (Polonia o altro Paese)</option>
+          <option value="immatricolazione">Immatricolazione</option>
+          <option value="noleggio">Noleggio e uso commerciale</option>
+          <option value="legale">Consulenza legale</option>
+          <option value="licenza">Licenza, certificato di sicurezza, VHF</option>
+          <option value="professionisti">Servizi per cantieri o broker</option>
+          <option value="altro" selected>Altro</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-msg">Descrivi la pratica</label>
+        <textarea id="f-msg" name="messaggio" required></textarea>
+        <span class="hint">Tipo di unità, lunghezza, dove è iscritta e cosa vuoi fare.</span>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="f-web">Non compilare</label><input id="f-web" name="sito_web" tabindex="-1" autocomplete="off"></div>
+      <label class="consent" for="f-privacy"><input id="f-privacy" name="privacy" type="checkbox" value="1" required><span>Ho letto l'<a href="{{ url('privacy/') }}">informativa privacy</a> e acconsento al trattamento dei dati per ricevere il preventivo.</span></label>
+      <div class="form-msg" id="form-msg" hidden></div>
+      <div><button class="btn btn-q" type="submit">Invia la richiesta</button></div>
+    </form>
+
+    <aside class="aside">
+      <div class="scheda">
+        <div class="scheda-head"><span class="flag" aria-hidden="true"></span>Contatti diretti</div>
+        <dl>
+          <dt>Telefono</dt><dd><a href="tel:{{ site.fisso_tel }}">{{ site.fisso }}</a></dd>
+          <dt>Cellulare</dt><dd><a href="tel:{{ site.cellulare_tel }}">{{ site.cellulare }}</a></dd>
+          <dt>WhatsApp</dt><dd><a href="https://wa.me/{{ site.whatsapp }}">Scrivici</a></dd>
+          <dt>PEC</dt><dd class="mono">{{ site.pec }}</dd>
+          <dt>Sede</dt><dd>{{ site.indirizzo }}, {{ site.cap }} {{ site.citta }}</dd>
+          <dt>Orari</dt><dd><span class="todo">{{ site.orari }}</span></dd>
+        </dl>
+        <div class="scheda-foot">Siamo all'interno del Porto Turistico di Roma, a Ostia. <a href="https://www.google.com/maps/search/?api=1&query=Lungomare+Duca+degli+Abruzzi+84+00121+Roma">Apri in Maps</a></div>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  var f = document.getElementById('preventivo'), msg = document.getElementById('form-msg');
+  try {
+    var p = new URLSearchParams(location.search).get('pratica');
+    if (p) { var s = document.getElementById('f-pratica'); if (s.querySelector('option[value="' + p + '"]')) s.value = p; }
+    if (new URLSearchParams(location.search).get('esito') === 'errore') {
+      msg.hidden = false;
+      msg.textContent = 'La richiesta non è partita. Controlla i campi e riprova, oppure chiamaci al {{ site.fisso }}.';
+    }
+  } catch (e) {}
+  f.addEventListener('submit', function (e) {
+    var bad = Array.prototype.filter.call(f.querySelectorAll('[required]'), function (el) {
+      return el.type === 'checkbox' ? !el.checked : !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value));
+    });
+    if (bad.length) {
+      e.preventDefault();
+      msg.hidden = false;
+      msg.textContent = 'Controlla i campi: nome, telefono, un indirizzo email valido, la descrizione e il consenso privacy sono obbligatori.';
+      bad[0].focus();
+      return;
+    }
+{% if preview %}
+    e.preventDefault();
+    msg.hidden = false;
+    msg.textContent = 'Anteprima: qui la richiesta verrebbe inviata allo studio. Nel sito online il form invia una email.';
+{% endif %}
+  });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Consulenza legale nautica | {{ site.nome }}{% endblock %}
+{% block description %}Consulenza legale per la nautica da diporto: compravendite, contratti, vincoli sull'unità, contestazioni. La titolare dello sportello STED è avvocato.{% endblock %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Percorso"><a href="{{ url('') }}">Home</a><span>/</span><span>Consulenza legale</span></nav>
+    <h1>Consulenza legale per la nautica</h1>
+    <p class="lead">{{ site.titolare }}, titolare dello sportello, è avvocato. Quando una pratica tocca contratti, vincoli o contestazioni, chi la segue sa già come tutelarti.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap two-col">
+    <div class="content">
+      <section>
+        <h2>Di cosa ci occupiamo</h2>
+        <ul class="checklist">
+          <li>Contratti di compravendita di imbarcazioni: redazione e revisione</li>
+          <li>Verifica di ipoteche, fermi e altri vincoli sull'unità</li>
+          <li>Successioni ed eredità di unità da diporto</li>
+          <li>Contestazioni tra venditore e acquirente</li>
+          <li>Valutazione delle implicazioni di una bandiera estera</li>
+          <li>Questioni legate a noleggio e uso commerciale</li>
+        </ul>
+        <p><span class="todo">Elenco da validare con Ambra.</span></p>
+      </section>
+      <section>
+        <h2>Perché nello stesso ufficio</h2>
+        <p>Molte pratiche nautiche sono semplici. Quando non lo sono, di solito serve un avvocato esterno e il diportista deve spiegare tutto due volte. Qui la pratica e la consulenza legale stanno nelle stesse mani.</p>
+      </section>
+      <div class="note">
+        <h3>Avvocato</h3>
+        <p>{{ site.titolare }} · Iscritta all'Ordine degli Avvocati di <span class="todo">[Ordine]</span></p>
+      </div>
+    </div>
+    <aside class="aside">
+      <div class="scheda">
+        <div class="scheda-head"><span class="flag" aria-hidden="true"></span>Primo contatto</div>
+        <div style="padding:1.1rem;display:grid;gap:.9rem">
+          <p>Descrivici il caso: ti diciamo come possiamo aiutarti e con quali costi.</p>
+          <a class="btn btn-q" href="{{ url('contatti/') }}?pratica=legale">Scrivici</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% include "_cta.html" %}
+{% endblock %}

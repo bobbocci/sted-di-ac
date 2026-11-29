@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Privacy e cookie | {{ site.nome }}{% endblock %}
+{% block description %}Informativa sul trattamento dei dati personali e sui cookie di {{ site.nome }}.{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, follow">{% endblock %}
+{% block main %}
+<div class="page-head"><div class="wrap"><h1>Privacy e cookie</h1></div></div>
+<section class="section">
+  <div class="wrap prose">
+    <p><span class="todo">Informativa da redigere e approvare con Ambra (titolare del trattamento, finalità, base giuridica, conservazione, diritti dell'interessato, cookie e strumenti di analisi usati).</span></p>
+    <p>Titolare del trattamento: {{ site.nome }}, {{ site.indirizzo }}, {{ site.cap }} {{ site.citta }}. PEC <span class="mono">{{ site.pec }}</span>.</p>
+  </div>
+</section>
+{% endblock %}

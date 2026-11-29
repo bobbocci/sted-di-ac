@@ -1,0 +1,18 @@
+<section class="section on-navy">
+  <div class="wrap cta">
+    <div class="section-head" style="margin:0">
+      <span class="eyebrow"><span class="flag" aria-hidden="true"></span>Preventivo su misura</span>
+      <h2>{{ cta_title | default("Raccontaci la tua pratica") }}</h2>
+      <p class="lead">Ogni pratica è diversa: costi e tempi dipendono dall'unità, dai documenti e da dove arriva la barca. Scrivici cosa ti serve e ti rispondiamo con un preventivo.</p>
+      <div class="btn-row">
+        <a class="btn btn-q" href="{{ url('contatti/') }}">Chiedi un preventivo</a>
+        <a class="btn btn-line" href="https://wa.me/{{ site.whatsapp }}">Scrivici su WhatsApp</a>
+      </div>
+    </div>
+    <div class="cta-contacts">
+      <div class="line"><span class="k">Telefono</span><a href="tel:{{ site.fisso_tel }}">{{ site.fisso }}</a></div>
+      <div class="line"><span class="k">Cellulare</span><a href="tel:{{ site.cellulare_tel }}">{{ site.cellulare }}</a></div>
+      <div class="line"><span class="k">Sede</span><span>Porto Turistico di Roma, int. 833</span></div>
+    </div>
+  </div>
+</section>

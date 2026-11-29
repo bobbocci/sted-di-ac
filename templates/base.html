@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}{% endblock %}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="{% block description %}{% endblock %}">
+{% block robots %}<meta name="robots" content="{{ 'noindex, nofollow' if preview else 'index, follow' }}">{% endblock %}
+
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="{{ site.nome }}">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:url" content="{{ canonical }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+{% if preview %}
+<style>{{ inline_css }}</style>
+{% else %}
+<link rel="stylesheet" href="{{ url('static/css/site.css') }}">
+{% endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "{{ site.nome }}",
+  "description": "Sportello Telematico del Diportista (STED) autorizzato, specializzato in pratiche nautiche.",
+  "url": "{{ site.dominio }}/",
+  "telephone": "{{ site.fisso_tel }}",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "{{ site.indirizzo }}",
+    "postalCode": "{{ site.cap }}",
+    "addressLocality": "{{ site.citta }}",
+    "addressRegion": "RM",
+    "addressCountry": "IT"
+  },
+  "areaServed": "IT"
+}
+</script>
+{% block head %}{% endblock %}
+</head>
+<body>
+{% if preview %}<div class="preview-bar">Anteprima per revisione dei testi: le parti evidenziate sono da completare o confermare. Il form non invia.</div>{% endif %}
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="{{ url('') }}" aria-label="{{ site.nome }}, home">
+      <span class="flag" aria-hidden="true"></span>
+      <span><span class="brand-name">{{ site.nome }}</span><span class="brand-sub">Sportello Telematico del Diportista</span></span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Principale">
+      {% for item in site.nav %}
+      <a href="{{ url(item.path) }}"{% if path.startswith(item.path) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {% endfor %}
+      <a class="btn btn-q" href="{{ url('contatti/') }}">Chiedi un preventivo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>{{ site.nome }}</h3>
+        <p>Sportello Telematico del Diportista autorizzato dal Ministero delle Infrastrutture e dei Trasporti, codice <span class="mono">{{ site.codice_sted }}</span>. Solo pratiche nautiche, in tutta Italia.</p>
+      </div>
+      <div>
+        <h3>Dove siamo</h3>
+        <p>{{ site.indirizzo }}<br>{{ site.cap }} {{ site.citta }}<br>{{ site.zona }}</p>
+        <p style="margin-top:.6rem"><span class="todo">{{ site.orari }}</span></p>
+      </div>
+      <div>
+        <h3>Contatti</h3>
+        <ul>
+          <li>Tel. <a href="tel:{{ site.fisso_tel }}">{{ site.fisso }}</a></li>
+          <li>Cell. e WhatsApp <a href="tel:{{ site.cellulare_tel }}">{{ site.cellulare }}</a></li>
+          <li>PEC <span class="mono">{{ site.pec }}</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>© {{ anno }} {{ site.nome }} · P.IVA <span class="todo">{{ site.piva }}</span></span>
+      <a href="{{ url('privacy/') }}">Privacy e cookie</a>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="tel:{{ site.fisso_tel }}">Chiama</a>
+  <a class="wa" href="https://wa.me/{{ site.whatsapp }}">WhatsApp</a>
+</div>
+
+<script>
+(function () {
+  var b = document.getElementById('nav-toggle'), n = document.getElementById('nav');
+  if (b && n) b.addEventListener('click', function () {
+    var open = n.classList.toggle('open'); b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
