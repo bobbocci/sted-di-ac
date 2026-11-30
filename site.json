@@ -16,7 +16,7 @@
   "email": "[email da ricevere]",
   "pec": "stediac@namirialpec.it",
   "piva": "15786821007",
-  "orari": "[orari di apertura]",
+  "orari": "Lun–Ven 9–18 · Sab 9–13",
   "nav": [
     {
       "label": "Pratiche nautiche",
@@ -39,5 +39,61 @@
       "path": "contatti/"
     }
   ],
-  "gtm_id": "GTM-M7G25M5W"
+  "gtm_id": "GTM-M7G25M5W",
+  "orari_schema": [
+    {
+      "giorni": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "apre": "09:00",
+      "chiude": "18:00"
+    },
+    {
+      "giorni": [
+        "Saturday"
+      ],
+      "apre": "09:00",
+      "chiude": "13:00"
+    }
+  ],
+  "geo": {
+    "lat": 41.738312,
+    "lng": 12.248687
+  },
+  "sameAs": [],
+  "nomi": {
+    "": "Home",
+    "pratiche-nautiche/": "Pratiche nautiche",
+    "pratiche-nautiche/passaggio-di-proprieta/": "Passaggio di proprietà",
+    "pratiche-nautiche/bandiera-estera/": "Bandiera estera",
+    "professionisti/": "Professionisti",
+    "consulenza-legale/": "Consulenza legale",
+    "chi-siamo/": "Chi siamo",
+    "contatti/": "Contatti",
+    "privacy/": "Privacy e cookie",
+    "grazie/": "Richiesta inviata",
+    "404/": "Pagina non trovata"
+  },
+  "servizi": {
+    "pratiche-nautiche/passaggio-di-proprieta/": {
+      "nome": "Passaggio di proprietà di imbarcazioni",
+      "descrizione": "Trascrizione della compravendita di imbarcazioni e navi da diporto nell'Archivio telematico centrale (ATCN) e rilascio della licenza al nuovo proprietario."
+    },
+    "pratiche-nautiche/bandiera-estera/": {
+      "nome": "Immatricolazione con bandiera estera",
+      "descrizione": "Immatricolazione di unità da diporto con bandiera polacca, di altri Paesi UE o extra UE, con dismissione dal registro italiano."
+    },
+    "professionisti/": {
+      "nome": "Pratiche nautiche per noleggio, cantieri e broker",
+      "descrizione": "Conversione a uso commerciale per noleggio e locazione, perfezionamento attivo e pratiche doganali per cantieri, passaggi di proprietà per broker."
+    },
+    "consulenza-legale/": {
+      "nome": "Consulenza legale nautica",
+      "descrizione": "Consulenza legale sulla nautica da diporto: compravendite, contratti, vincoli sull'unità, contestazioni."
+    }
+  }
 }

@@ -39,6 +39,14 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
 - Banner cookie: riprendere `public/assets/consent.js` del repo bobbocci/mtc-roma (banner proprio, scelta 6 mesi,
   "Preferenze cookie" nel footer) e spostare lì il caricamento di GTM togliendolo da `base.html`.
 - Informativa privacy e cookie (oggi segnaposto), da approvare con Ambra.
-- Email ordinaria per il form, orari, Ordine degli avvocati di Ambra, contenuti in giallo su bandiera estera e noleggio.
+- Email ordinaria per il form, Ordine degli avvocati di Ambra, contenuti in giallo su bandiera estera e noleggio.
 - `FTP_SERVER_DIR` sulla radice, `config.php` caricato, `online: true`, deploy automatico attivo.
-- Search Console, Google Business Profile.
+- Search Console. Google Business Profile creato (categoria "Agenzia pratiche auto e barche", da verificare in sede con video):
+  dopo la verifica aggiungere il link della scheda in `site.json` → `sameAs`.
+
+## SEO tecnica
+
+- I dati strutturati li genera `build.py` (`structured_data`): ProfessionalService con @id, geo, orari, P.IVA, titolare;
+  BreadcrumbList su tutte le pagine interne; Service per le pagine in `site.json` → `servizi`; FAQPage ricavata dai
+  `<details>` della pagina (le risposte con `todo` sono escluse). Nomi delle briciole in `site.json` → `nomi`.
+- Favicon, apple-touch-icon e og-image (1200×630) in `static/img/`.

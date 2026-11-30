@@ -28,6 +28,14 @@ gtag('consent', 'default', {
 <meta property="og:title" content="{{ self.title() }}">
 <meta property="og:description" content="{{ self.description() }}">
 <meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ site.dominio }}/static/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ url('static/img/favicon.svg') }}" type="image/svg+xml">
+<link rel="icon" href="{{ url('static/img/favicon-32.png') }}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ url('static/img/apple-touch-icon.png') }}">
+<meta name="theme-color" content="#0d2131">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -36,27 +44,7 @@ gtag('consent', 'default', {
 {% else %}
 <link rel="stylesheet" href="{{ url('static/css/site.css') }}">
 {% endif %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "{{ site.nome }}",
-  "description": "Sportello Telematico del Diportista (STED) autorizzato, specializzato in pratiche nautiche.",
-  "url": "{{ site.dominio }}/",
-  "telephone": "{{ site.fisso_tel }}",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "{{ site.indirizzo }}",
-    "postalCode": "{{ site.cap }}",
-    "addressLocality": "{{ site.citta }}",
-    "addressRegion": "RM",
-    "addressCountry": "IT"
-  },
-  "areaServed": "IT",
-  "founder": {"@type": "Person", "name": "{{ site.titolare }}"},
-  "vatID": "IT{{ site.piva }}"
-}
-</script>
+<!--SCHEMA-->
 {% block head %}{% endblock %}
 </head>
 <body>
@@ -92,7 +80,7 @@ gtag('consent', 'default', {
       <div>
         <h3>Dove siamo</h3>
         <p>{{ site.indirizzo }}<br>{{ site.cap }} {{ site.citta }}<br>{{ site.zona }}</p>
-        <p style="margin-top:.6rem"><span class="todo">{{ site.orari }}</span></p>
+        <p style="margin-top:.6rem">{{ site.orari }}</p>
       </div>
       <div>
         <h3>Contatti</h3>

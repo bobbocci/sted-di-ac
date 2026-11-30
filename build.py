@@ -10,7 +10,9 @@ Ogni file in templates/pages/ diventa una pagina. Il percorso del file decide l'
     templates/pages/index.html                              -> /
     templates/pages/pratiche-nautiche/bandiera-estera.html  -> /pratiche-nautiche/bandiera-estera/
 """
+import html as html_lib
 import json
+import re
 import posixpath
 import shutil
 import sys
@@ -58,6 +60,82 @@ def make_url(current: str):
     return url
 
 
+def _text(fragment: str) -> str:
+    """Testo pulito da un frammento HTML."""
+    t = re.sub(r"<[^>]+>", " ", fragment)
+    return html_lib.unescape(re.sub(r"\s+", " ", t)).strip()
+
+
+def structured_data(path: str, page_html: str) -> str:
+    """Dati strutturati schema.org della pagina: attività, briciole, servizio, FAQ."""
+    base = SITE["dominio"]
+    org_id = base + "/#attivita"
+    biz = {
+        "@type": "ProfessionalService",
+        "@id": org_id,
+        "name": SITE["nome"],
+        "description": "Sportello Telematico del Diportista (STED) autorizzato dal Ministero delle Infrastrutture e dei Trasporti, specializzato in pratiche nautiche.",
+        "url": base + "/",
+        "logo": base + "/static/img/apple-touch-icon.png",
+        "image": base + "/static/img/og-image.png",
+        "telephone": SITE["fisso_tel"],
+        "vatID": "IT" + SITE["piva"],
+        "founder": {"@type": "Person", "name": SITE["titolare"], "jobTitle": "Avvocato"},
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": SITE["indirizzo"],
+            "postalCode": SITE["cap"],
+            "addressLocality": SITE["citta"],
+            "addressRegion": "RM",
+            "addressCountry": "IT",
+        },
+        "geo": {"@type": "GeoCoordinates", "latitude": SITE["geo"]["lat"], "longitude": SITE["geo"]["lng"]},
+        "openingHoursSpecification": [
+            {"@type": "OpeningHoursSpecification", "dayOfWeek": o["giorni"], "opens": o["apre"], "closes": o["chiude"]}
+            for o in SITE["orari_schema"]
+        ],
+        "areaServed": {"@type": "Country", "name": "Italia"},
+    }
+    if SITE.get("sameAs"):
+        biz["sameAs"] = SITE["sameAs"]
+    graph = [biz]
+
+    # Briciole: Home > sezioni intermedie > pagina
+    if path:
+        parts = path.strip("/").split("/")
+        trail = [""] + ["/".join(parts[: i + 1]) + "/" for i in range(len(parts))]
+        graph.append({
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": n + 1, "name": SITE["nomi"].get(p, p), "item": base + "/" + p}
+                for n, p in enumerate(trail)
+            ],
+        })
+
+    servizio = SITE.get("servizi", {}).get(path)
+    if servizio:
+        graph.append({
+            "@type": "Service",
+            "name": servizio["nome"],
+            "description": servizio["descrizione"],
+            "provider": {"@id": org_id},
+            "areaServed": {"@type": "Country", "name": "Italia"},
+            "url": base + "/" + path,
+        })
+
+    # FAQ ricavate dalla pagina; si saltano quelle con risposta ancora da scrivere
+    faqs = []
+    for q, a in re.findall(r"<details><summary>(.*?)</summary><div class=\"answer\">(.*?)</div></details>", page_html, re.S):
+        if 'class="todo"' in a:
+            continue
+        faqs.append({"@type": "Question", "name": _text(q), "acceptedAnswer": {"@type": "Answer", "text": _text(a)}})
+    if faqs:
+        graph.append({"@type": "FAQPage", "mainEntity": faqs})
+
+    data = {"@context": "https://schema.org", "@graph": graph}
+    return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=1) + "\n</script>"
+
+
 def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -84,6 +162,7 @@ def main() -> None:
             inline_css=(ROOT / "static/css/site.css").read_text(encoding="utf-8") if PREVIEW else "",
             anno=date.today().year,
         )
+        html = html.replace("<!--SCHEMA-->", structured_data(path, html), 1)
         dest = OUT / path / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(html, encoding="utf-8")
