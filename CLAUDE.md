@@ -1,0 +1,42 @@
+# Sito STED di AC – stedportodiroma.it
+
+Sito di STED di AC, ditta individuale di **Ambra Crocenzi** (avvocato), Sportello Telematico del Diportista autorizzato MIT
+cod. AGRM197801, P.IVA 15786821007. Sede: Lungomare Duca degli Abruzzi 84, int. 833, 00121 Roma (Porto Turistico di Roma).
+Solo pratiche nautiche, clienti in tutta Italia. Il proprietario del repo (Roberto) è consulente marketing/UX:
+rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cosa cambia.
+
+## Come funziona
+
+- Generatore statico: `python build.py` → `dist/`; `python build.py --preview` → `preview/` (link a index.html, form spento, niente GTM).
+- Dati dello studio in `site.json`; pagine in `templates/pages/` (il percorso del file è l'URL); stile in `static/css/site.css`.
+- `public/` va copiato nella radice: `invia.php` (form via PHPMailer + SMTP Aruba), `.htaccess`, `lib/PHPMailer/`.
+  `config.php` con la password SMTP NON è nel repo: si carica a mano via FTP.
+- Deploy: GitHub Actions `Deploy su Aruba`, FTPS su `ftplnx02.aruba.it`. Per ora SOLO manuale (Run workflow);
+  `FTP_SERVER_DIR` punta alla cartella di test `/test/`. Il push automatico su `main` si attiva dopo il via libera di Ambra.
+- `"online": false` in `site.json` = noindex su tutto e robots.txt che blocca. Al lancio → `true`.
+- Testi da confermare: `<span class="todo">` (evidenziati in giallo). Prima del lancio vanno eliminati tutti.
+
+## Regole di contenuto
+
+- Niente prezzi né tempi di disbrigo: sempre "preventivo su misura".
+- La titolare è avvocato e segue lei le pratiche: è il differenziatore principale. Testi su di lei sobri e verificabili
+  (regole deontologiche forensi): da far approvare ad Ambra.
+- Bandiera estera (Polonia la più richiesta): tono informativo, mai come scorciatoia per aggirare regole italiane.
+- Professionisti: noleggio/locazione (conversione a uso commerciale, anche privati che fanno charter),
+  cantieri (perfezionamento attivo, pratiche doganali), broker (passaggi di proprietà).
+
+## Tracciamento
+
+- GTM `GTM-M7G25M5W` (account GTM "STED di AC"), inserito in `templates/base.html` con Consent Mode v2 tutto negato.
+- GA4: stream `www.stedportodiroma.it`, ID misurazione `G-L9CSFTD8JX` (configurato in GTM, non nel codice).
+- Eventi dataLayer: `click_to_call` (numero, posizione), `click_whatsapp` (posizione), `generate_lead` (pagina /grazie/).
+- In GTM: GA4 richiede `analytics_storage` (modalità basic), Ads/remarketing `ad_storage`.
+
+## Da fare prima del lancio
+
+- Banner cookie: riprendere `public/assets/consent.js` del repo bobbocci/mtc-roma (banner proprio, scelta 6 mesi,
+  "Preferenze cookie" nel footer) e spostare lì il caricamento di GTM togliendolo da `base.html`.
+- Informativa privacy e cookie (oggi segnaposto), da approvare con Ambra.
+- Email ordinaria per il form, orari, Ordine degli avvocati di Ambra, contenuti in giallo su bandiera estera e noleggio.
+- `FTP_SERVER_DIR` sulla radice, `config.php` caricato, `online: true`, deploy automatico attivo.
+- Search Console, Google Business Profile.
