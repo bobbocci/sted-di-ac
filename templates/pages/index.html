@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% block title %}Pratiche nautiche STED al Porto di Roma | {{ site.nome }}{% endblock %}
-{% block description %}Passaggi di proprietà, immatricolazioni anche con bandiera estera, licenze e pratiche per il noleggio. Sportello STED autorizzato al Porto Turistico di Roma, guidato da un avvocato. Preventivo su misura.{% endblock %}
+{% block description %}Passaggi di proprietà, immatricolazioni anche con bandiera estera, licenze e pratiche per il noleggio. Sportello STED autorizzato al Porto Turistico di Roma, con avvocato in sede. Preventivo su misura.{% endblock %}
 {% block main %}
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="eyebrow"><span class="flag" aria-hidden="true"></span>Porto Turistico di Roma · tutta Italia</span>
       <h1>Le pratiche della tua barca, seguite da chi conosce la legge.</h1>
-      <p class="lead">Siamo uno Sportello Telematico del Diportista autorizzato dal Ministero. Ci occupiamo solo di nautica: passaggi di proprietà, immatricolazioni anche con bandiera estera, pratiche per il noleggio. La titolare è avvocato e segue le pratiche in prima persona.</p>
+      <p class="lead">Siamo uno Sportello Telematico del Diportista autorizzato dal Ministero. Siamo specializzati in nautica: passaggi di proprietà, immatricolazioni anche con bandiera estera, pratiche per il noleggio. In sede c'è un avvocato specializzato in diritto della navigazione e tributario.</p>
       <div class="btn-row">
         <a class="btn btn-q" href="{{ url('contatti/') }}">Chiedi un preventivo</a>
         <a class="btn btn-line" href="https://wa.me/{{ site.whatsapp }}">Scrivici su WhatsApp</a>
@@ -18,7 +18,7 @@
       <dl>
         <dt>Codice</dt><dd class="mono">{{ site.codice_sted }}</dd>
         <dt>Autorizzato</dt><dd>Ministero delle Infrastrutture e dei Trasporti</dd>
-        <dt>Titolare</dt><dd>{{ site.titolare }}, avvocato</dd>
+        <dt>In sede</dt><dd>Avvocato in diritto della navigazione e tributario</dd>
         <dt>Sede</dt><dd>Porto Turistico di Roma, int. 833</dd>
         <dt>Operiamo</dt><dd>In tutta Italia, anche a distanza</dd>
       </dl>
@@ -61,7 +61,7 @@
       <a class="card" href="{{ url('consulenza-legale/') }}">
         <span class="tag">Legale</span>
         <h3>Consulenza legale nautica</h3>
-        <p>Contratti di compravendita, contestazioni, casi complessi: la titolare è avvocato e si occupa solo di nautica.</p>
+        <p>Contratti di compravendita, contestazioni, casi complessi: in sede c'è un avvocato specializzato in diritto della navigazione e tributario.</p>
         <span class="more">La consulenza</span>
       </a>
       <a class="card" href="{{ url('pratiche-nautiche/') }}">
@@ -92,11 +92,11 @@
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">Perché sceglierci</span>
-      <h2>Uno sportello specializzato, con un avvocato dentro</h2>
+      <h2>Uno sportello specializzato, con un avvocato in sede</h2>
     </div>
     <div class="points">
-      <div class="point"><span class="flag" aria-hidden="true"></span><div><h3>Solo nautica</h3><p>Non facciamo pratiche auto. Ci occupiamo esclusivamente di pratiche nautiche, ogni giorno.</p></div></div>
-      <div class="point"><span class="flag" aria-hidden="true"></span><div><h3>Un avvocato, non solo un'agenzia</h3><p>Chi segue la tua pratica è anche avvocato: se la situazione si complica, la consulenza legale è già dentro il servizio.</p></div></div>
+      <div class="point"><span class="flag" aria-hidden="true"></span><div><h3>Specializzati in nautica</h3><p>Non facciamo pratiche auto: le pratiche nautiche sono il nostro lavoro di ogni giorno.</p></div></div>
+      <div class="point"><span class="flag" aria-hidden="true"></span><div><h3>Un avvocato in sede</h3><p>In sede c'è un avvocato specializzato in diritto della navigazione e tributario: se la situazione si complica, non devi cercarlo altrove.</p></div></div>
       <div class="point"><span class="flag" aria-hidden="true"></span><div><h3>Sede in porto</h3><p>Siamo al Porto Turistico di Roma, dove molti dei nostri clienti tengono la barca.</p></div></div>
       <div class="point"><span class="flag" aria-hidden="true"></span><div><h3>Da tutta Italia</h3><p>Gestiamo le pratiche anche a distanza, ovunque si trovi la tua barca.</p></div></div>
     </div>
@@ -115,6 +115,23 @@
       <li><strong>Noleggio e locazione</strong><span>Pratica amministrativa per convertire l'unità da diporto a uso commerciale.</span></li>
       <li><strong>Cantieri</strong><span>Perfezionamento attivo e pratiche doganali.</span></li>
       <li><strong>Broker</strong><span>Passaggi di proprietà per le compravendite che intermedi.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="altri-servizi">
+  <div class="wrap split">
+    <div class="section-head" style="margin:0">
+      <span class="eyebrow">Altri servizi</span>
+      <h2>Non solo barche</h2>
+      <p class="lead">Nello stesso ufficio ti seguiamo anche in alcune pratiche fuori dalla nautica. Preventivo su misura, come per tutto il resto.</p>
+      <p><span class="todo">Descrizioni da validare con Ambra.</span></p>
+      <div class="btn-row"><a class="btn btn-line" href="{{ url('contatti/') }}?pratica=altri-servizi">Chiedi informazioni</a></div>
+    </div>
+    <ul class="list-ruled">
+      <li><strong>Apertura partita IVA</strong><span>Scelta del regime e dell'inquadramento, apertura e primi adempimenti.</span></li>
+      <li><strong>Consulenza per startup</strong><span>Dalla forma giuridica ai primi passi per avviare la tua impresa.</span></li>
+      <li><strong>Successioni</strong><span>Dichiarazione di successione e pratiche per l'eredità, comprese le unità da diporto.</span></li>
     </ul>
   </div>
 </section>

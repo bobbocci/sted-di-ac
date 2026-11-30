@@ -55,6 +55,7 @@ $pratiche = [
     'legale' => 'Consulenza legale',
     'licenza' => 'Licenza, certificato di sicurezza, VHF',
     'professionisti' => 'Servizi per cantieri o broker',
+    'altri-servizi' => 'Partita IVA, startup o successioni',
     'altro' => 'Altro',
 ];
 $praticaLabel = $pratiche[$pratica] ?? 'Altro';

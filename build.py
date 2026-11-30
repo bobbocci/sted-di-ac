@@ -80,7 +80,7 @@ def structured_data(path: str, page_html: str) -> str:
         "image": base + "/static/img/og-image.png",
         "telephone": SITE["fisso_tel"],
         "vatID": "IT" + SITE["piva"],
-        "founder": {"@type": "Person", "name": SITE["titolare"], "jobTitle": "Avvocato"},
+        "founder": {"@type": "Person", "name": SITE["titolare"]},
         "address": {
             "@type": "PostalAddress",
             "streetAddress": SITE["indirizzo"],

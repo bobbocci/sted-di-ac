@@ -1,8 +1,8 @@
 # Sito STED di AC – stedportodiroma.it
 
-Sito di STED di AC, ditta individuale di **Ambra Crocenzi** (avvocato), Sportello Telematico del Diportista autorizzato MIT
+Sito di STED di AC, ditta individuale di **Ambra Crocenzi**, Sportello Telematico del Diportista autorizzato MIT
 cod. AGRM197801, P.IVA 15786821007. Sede: Lungomare Duca degli Abruzzi 84, int. 833, 00121 Roma (Porto Turistico di Roma).
-Solo pratiche nautiche, clienti in tutta Italia. Il proprietario del repo (Roberto) è consulente marketing/UX:
+Specializzato in pratiche nautiche, clienti in tutta Italia; in più apertura partita IVA, consulenza startup, successioni (blocco "Altri servizi" in home). Il proprietario del repo (Roberto) è consulente marketing/UX:
 rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cosa cambia.
 
 ## Come funziona
@@ -19,8 +19,9 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
 ## Regole di contenuto
 
 - Niente prezzi né tempi di disbrigo: sempre "preventivo su misura".
-- La titolare è avvocato e segue lei le pratiche: è il differenziatore principale. Testi su di lei sobri e verificabili
-  (regole deontologiche forensi): da far approvare ad Ambra.
+- MAI dire che la titolare è avvocato (problemi con l'Ordine). Formula approvata da Ambra: "in sede c'è un avvocato
+  specializzato in diritto della navigazione e tributario", senza nome, senza Ordine, senza collegarlo alla titolare.
+  Niente "solo nautica" (ci sono gli altri servizi): usare "specializzati in nautica".
 - Bandiera estera (Polonia la più richiesta): tono informativo, mai come scorciatoia per aggirare regole italiane.
 - Professionisti: noleggio/locazione (conversione a uso commerciale, anche privati che fanno charter),
   cantieri (perfezionamento attivo, pratiche doganali), broker (passaggi di proprietà).
@@ -39,7 +40,7 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
 - Banner cookie: riprendere `public/assets/consent.js` del repo bobbocci/mtc-roma (banner proprio, scelta 6 mesi,
   "Preferenze cookie" nel footer) e spostare lì il caricamento di GTM togliendolo da `base.html`.
 - Informativa privacy e cookie (oggi segnaposto), da approvare con Ambra.
-- Email ordinaria per il form, Ordine degli avvocati di Ambra, contenuti in giallo su bandiera estera e noleggio.
+- Email ordinaria per il form, contenuti in giallo su bandiera estera e noleggio.
 - `FTP_SERVER_DIR` sulla radice, `config.php` caricato, `online: true`, deploy automatico attivo.
 - Search Console. Google Business Profile creato (categoria "Agenzia pratiche auto e barche", da verificare in sede con video):
   dopo la verifica aggiungere il link della scheda in `site.json` → `sameAs`.
