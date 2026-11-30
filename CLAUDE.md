@@ -41,13 +41,16 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
 
 ## Da fare prima del lancio
 
-- In GTM: variabile DLV - pratica, aggiunta come parametro `pratica` al tag GA4 generate_lead; in GA4 dimensione
-  personalizzata `pratica` (evento) ed eventi chiave generate_lead / click_to_call / click_whatsapp.
+- In GA4 segnare come eventi chiave generate_lead / click_to_call / click_whatsapp (Amministrazione → Eventi →
+  Eventi recenti, stella). Fatto il 30/11: GTM versione 3 con DLV - pratica; GA4 dimensione personalizzata Pratica,
+  conservazione 14 mesi, Google Signals spento. Il 30/11 in GA4 ci sono 3 eventi di prova (uno per tipo).
 - Informativa privacy e cookie scritta (titolare Ambra, contatto ambra@stedportodiroma.it, PEC): da approvare con Ambra.
-  Se cambiano strumenti (Ads, remarketing, font locali) va aggiornata. In GA4 impostare conservazione dati 14 mesi.
+  Se cambiano strumenti (Ads, remarketing, font locali) va aggiornata.
 - Email ordinaria per il form, contenuti in giallo su bandiera estera e noleggio.
 - `FTP_SERVER_DIR` sulla radice, `config.php` caricato, `online: true`, deploy automatico attivo.
-- Search Console. Google Business Profile creato (categoria "Agenzia pratiche auto e barche", da verificare in sede con video):
+- Search Console: proprietà Dominio `stedportodiroma.it` verificata il 30/11/2026 (account bob.bocci@gmail.com, record TXT
+  google-site-verification su DNS Aruba: non rimuoverlo). Al lancio inviare `https://www.stedportodiroma.it/sitemap.xml`.
+- Google Business Profile creato (categoria "Agenzia pratiche auto e barche", da verificare in sede con video):
   dopo la verifica aggiungere il link della scheda in `site.json` → `sameAs`.
 
 ## SEO tecnica
