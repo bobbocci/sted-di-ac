@@ -30,7 +30,9 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
 - GTM `GTM-M7G25M5W` (account GTM "STED di AC"), inserito in `templates/base.html` con Consent Mode v2 tutto negato.
 - GA4: stream `www.stedportodiroma.it`, ID misurazione `G-L9CSFTD8JX` (configurato in GTM, non nel codice).
 - Eventi dataLayer: `click_to_call` (numero, posizione), `click_whatsapp` (posizione), `generate_lead` (pagina /grazie/).
-- In GTM: GA4 richiede `analytics_storage` (modalità basic), Ads/remarketing `ad_storage`.
+- In GTM (pubblicato il 30/11/2026): Google Tag GA4 su All Pages + 3 tag evento GA4 (attivatori CE - <evento>,
+  variabili DLV - posizione/numero/metodo). Tutti richiedono `analytics_storage` (modalità basic); Ads/remarketing
+  dovranno richiedere `ad_storage`. Verificato in anteprima: eventi presenti, tag bloccati dal consenso (manca il banner).
 
 ## Da fare prima del lancio
 
