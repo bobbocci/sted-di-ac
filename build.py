@@ -149,6 +149,12 @@ def main() -> None:
         autoescape=False,
     )
 
+    # Versione dei file statici (hash del contenuto): cambia a ogni modifica, così il browser
+    # non usa CSS/JS vecchi dalla cache (il server li fa tenere 1 mese)
+    import hashlib
+    def ver(rel: str) -> str:
+        return hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:8]
+
     pages = []
     for tpl in sorted(PAGES_DIR.rglob("*.html")):
         path = page_path(tpl)
@@ -161,6 +167,7 @@ def main() -> None:
             preview=PREVIEW,
             inline_css=(ROOT / "static/css/site.css").read_text(encoding="utf-8") if PREVIEW else "",
             anno=date.today().year,
+            ver=ver,
         )
         html = html.replace("<!--SCHEMA-->", structured_data(path, html), 1)
         dest = OUT / path / "index.html"
