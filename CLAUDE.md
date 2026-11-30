@@ -28,17 +28,21 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
 
 ## Tracciamento
 
-- GTM `GTM-M7G25M5W` (account GTM "STED di AC"), inserito in `templates/base.html` con Consent Mode v2 tutto negato.
+- GTM `GTM-M7G25M5W` (account GTM "STED di AC"), caricato da `static/js/consent.js` (banner cookie proprio, da Shaolin):
+  Consent Mode v2 tutto negato, una sola categoria facoltativa "statistici" (analytics_storage), scelta in localStorage
+  `sted_consent` per 6 mesi, "Preferenze cookie" nel footer. Se arrivano Ads/remarketing: categoria marketing, VERSION+1, privacy.
 - GA4: stream `www.stedportodiroma.it`, ID misurazione `G-L9CSFTD8JX` (configurato in GTM, non nel codice).
-- Eventi dataLayer: `click_to_call` (numero, posizione), `click_whatsapp` (posizione), `generate_lead` (pagina /grazie/).
+- Eventi dataLayer: `click_to_call` (numero, posizione), `click_whatsapp` (posizione), `consent_update`,
+  `generate_lead` (pagina /grazie/, parametri `metodo`, `pratica` = chiave del form). invia.php rimanda a
+  /grazie/?pratica=…&lead=<codice>: senza `lead` l'evento non parte, e ogni codice conta una volta (sessionStorage).
 - In GTM (pubblicato il 30/11/2026): Google Tag GA4 su All Pages + 3 tag evento GA4 (attivatori CE - <evento>,
   variabili DLV - posizione/numero/metodo). Tutti richiedono `analytics_storage` (modalità basic); Ads/remarketing
   dovranno richiedere `ad_storage`. Verificato in anteprima: eventi presenti, tag bloccati dal consenso (manca il banner).
 
 ## Da fare prima del lancio
 
-- Banner cookie: riprendere `public/assets/consent.js` del repo bobbocci/mtc-roma (banner proprio, scelta 6 mesi,
-  "Preferenze cookie" nel footer) e spostare lì il caricamento di GTM togliendolo da `base.html`.
+- In GTM: variabile DLV - pratica, aggiunta come parametro `pratica` al tag GA4 generate_lead; in GA4 dimensione
+  personalizzata `pratica` (evento) ed eventi chiave generate_lead / click_to_call / click_whatsapp.
 - Informativa privacy e cookie scritta (titolare Ambra, contatto ambra@stedportodiroma.it, PEC): da approvare con Ambra.
   Se cambiano strumenti (Ads, remarketing, font locali) va aggiornata. In GA4 impostare conservazione dati 14 mesi.
 - Email ordinaria per il form, contenuti in giallo su bandiera estera e noleggio.

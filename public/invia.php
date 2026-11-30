@@ -65,7 +65,8 @@ $pratiche = [
     'altri-servizi' => 'Partita IVA, startup o successioni',
     'altro' => 'Altro',
 ];
-$praticaLabel = $pratiche[$pratica] ?? 'Altro';
+$chiave = isset($pratiche[$pratica]) ? $pratica : 'altro';
+$praticaLabel = $pratiche[$chiave];
 
 $mail = new PHPMailer(true);
 try {
@@ -89,7 +90,8 @@ try {
         "Data: " . date('d/m/Y H:i') . "\n";
 
     $mail->send();
-    vai('/grazie/');
+    // Codice dell'invio e tipo di pratica per l'evento generate_lead (conteggio unico in /grazie/)
+    vai('/grazie/?pratica=' . rawurlencode($chiave) . '&lead=' . bin2hex(random_bytes(6)));
 } catch (Exception $e) {
     error_log('Form preventivo: ' . $mail->ErrorInfo);
     torna('errore');

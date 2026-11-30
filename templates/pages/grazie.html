@@ -14,7 +14,15 @@
 {% endblock %}
 {% block scripts %}
 <script>
-window.dataLayer = window.dataLayer || [];
-dataLayer.push({ event: 'generate_lead', metodo: 'form_preventivo' });
+// generate_lead una sola volta per invio: serve il codice 'lead' messo da invia.php.
+// Ricaricare la pagina, tornarci col tasto indietro o aprirla a mano non conta di nuovo.
+(function () {
+  var q = new URLSearchParams(location.search), id = q.get('lead');
+  if (!id) return;
+  try { if (sessionStorage.getItem('lead_' + id)) return; sessionStorage.setItem('lead_' + id, '1'); } catch (e) {}
+  window.dataLayer = window.dataLayer || [];
+  dataLayer.push({ event: 'generate_lead', metodo: 'form_preventivo', pratica: q.get('pratica') || 'altro' });
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+})();
 </script>
 {% endblock %}

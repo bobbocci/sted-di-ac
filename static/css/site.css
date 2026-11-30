@@ -244,3 +244,25 @@ a.card:hover h3 { text-decoration: underline; text-decoration-color: var(--q); t
 
 @media (max-width: 400px) { .brand-sub { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Banner cookie (static/js/consent.js) – Accetta e Rifiuta con la stessa evidenza */
+.cc { position: fixed; z-index: 1000; left: 16px; right: 16px; bottom: 16px; max-width: 540px; margin-left: auto;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-top: 4px solid var(--q);
+  border-radius: var(--radius); box-shadow: 0 12px 40px rgba(13,33,49,.18); padding: 1.3rem 1.3rem 1.1rem;
+  font-size: var(--step--1); line-height: 1.5; }
+.cc[hidden] { display: none; }
+.cc p { margin: 0; color: var(--ink-2); }
+.cc .cc-title { display: flex; align-items: center; gap: .5rem; margin-bottom: .4rem; font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+.cc a { color: var(--link); font-weight: 600; }
+.cc-x { position: absolute; top: 6px; right: 8px; width: 40px; height: 40px; border: 0; background: none; font-size: 1.5rem; line-height: 1; color: var(--ink-2); cursor: pointer; border-radius: 50%; }
+.cc-prefs { display: grid; gap: .5rem; margin-top: .9rem; padding: .8rem .9rem; background: var(--bg); border-radius: var(--radius); }
+.cc-prefs[hidden] { display: none; }
+.cc-prefs label { display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; color: var(--ink); }
+.cc-prefs input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--ink); }
+.cc-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem; }
+.cc-btn { flex: 1 1 130px; min-height: 44px; border-radius: var(--radius); border: 1px solid var(--ink); background: var(--ink); color: #fff; font: inherit; font-weight: 600; cursor: pointer; padding: .6rem 1rem; }
+.cc-btn[hidden], .cc-link[hidden] { display: none; }
+.cc-link { flex: 1 0 100%; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; padding: .3rem; }
+.cc button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+body.cc-open .mobile-bar { display: none !important; }
+@media (max-width: 720px) { .cc { left: 8px; right: 8px; bottom: 8px; padding: 1.1rem 1rem .9rem; } }

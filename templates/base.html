@@ -1,19 +1,8 @@
 <!doctype html>
 <html lang="it">
 <head>
-{% if site.gtm_id and not preview %}
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-// Consent Mode v2: tutto negato finché il banner cookie non registra il consenso
-gtag('consent', 'default', {
-  ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
-  analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted',
-  wait_for_update: 500
-});
-</script>
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ site.gtm_id }}');</script>
-{% endif %}
+<script>window.STED_CONSENT = { gtm: '{{ site.gtm_id if not preview else "" }}', policy: '{{ url('privacy/') }}' };</script>
+<script src="{{ url('static/js/consent.js') }}"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{% block title %}{% endblock %}</title>
@@ -94,6 +83,7 @@ gtag('consent', 'default', {
     <div class="footer-legal">
       <span>© {{ anno }} {{ site.nome }} di {{ site.titolare }} · P.IVA <span class="mono">{{ site.piva }}</span></span>
       <a href="{{ url('privacy/') }}">Privacy e cookie</a>
+      <a href="#" data-cc-open>Preferenze cookie</a>
     </div>
   </div>
 </footer>
