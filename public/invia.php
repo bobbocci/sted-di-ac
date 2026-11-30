@@ -40,9 +40,8 @@ $telefono  = $campo('telefono', 40);
 $email     = $campo('email', 160);
 $pratica   = $campo('pratica', 40);
 $messaggio = $campo('messaggio', 5000);
-$privacy   = ($_POST['privacy'] ?? '') === '1';
 
-if ($nome === '' || $telefono === '' || $messaggio === '' || !$privacy
+if ($nome === '' || $telefono === '' || $messaggio === ''
     || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     torna('errore');
 }
@@ -79,7 +78,7 @@ try {
         "Nuova richiesta dal sito\n\n" .
         "Nome: {$nome}\nTelefono: {$telefono}\nEmail: {$email}\nPratica: {$praticaLabel}\n\n" .
         "Messaggio:\n{$messaggio}\n\n" .
-        "Informativa privacy letta: sì\nData: " . date('d/m/Y H:i') . "\n";
+        "Data: " . date('d/m/Y H:i') . "\n";
 
     $mail->send();
     header('Location: /grazie/', true, 303);

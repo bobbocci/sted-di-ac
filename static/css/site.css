@@ -219,8 +219,7 @@ a.card:hover h3 { text-decoration: underline; text-decoration-color: var(--q); t
 }
 .field textarea { min-height: 140px; resize: vertical; }
 .field .hint { font-size: var(--step--1); color: var(--ink-2); }
-.consent { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .6rem; font-size: var(--step--1); color: var(--ink-2); align-items: start; }
-.consent input { margin-top: .3rem; width: 18px; height: 18px; }
+.consent-note { font-size: var(--step--1); color: var(--ink-2); margin: 0; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-msg { padding: .9rem 1rem; border-radius: var(--radius); background: color-mix(in srgb, var(--q) 30%, var(--surface)); }
 
