@@ -6,8 +6,57 @@
 <div class="page-head"><div class="wrap"><h1>Privacy e cookie</h1></div></div>
 <section class="section">
   <div class="wrap prose">
-    <p><span class="todo">Informativa da redigere e approvare con Ambra (titolare del trattamento, finalità, base giuridica, conservazione, diritti dell'interessato, cookie e strumenti di analisi usati).</span></p>
-    <p>Titolare del trattamento: {{ site.titolare }}, titolare della ditta individuale {{ site.nome }}, P.IVA {{ site.piva }}, {{ site.indirizzo }}, {{ site.cap }} {{ site.citta }}. PEC <span class="mono">{{ site.pec }}</span>.</p>
+    <p><span class="todo">Testo da approvare con Ambra.</span></p>
+    <p class="lead">Questa informativa spiega come trattiamo i dati personali di chi visita il sito {{ site.dominio | replace('https://', '') }} e di chi ci contatta attraverso il sito, ai sensi del Regolamento (UE) 2016/679 (GDPR) e del D.Lgs. 196/2003.</p>
+
+    <h2>Titolare del trattamento</h2>
+    <p>{{ site.titolare }}, titolare della ditta individuale {{ site.nome }}, P.IVA {{ site.piva }}, {{ site.indirizzo }}, {{ site.cap }} {{ site.citta }}.</p>
+    <p>Per qualsiasi domanda sui tuoi dati scrivi a <a href="mailto:ambra@stedportodiroma.it">ambra@stedportodiroma.it</a> oppure via PEC a <span class="mono">{{ site.pec }}</span>.</p>
+
+    <h2>Quali dati trattiamo e perché</h2>
+    <h3>Richieste di preventivo e contatti</h3>
+    <p>Quando compili il modulo contatti ci invii nome, telefono, email, il tipo di pratica e il messaggio che scrivi. Lo stesso vale se ci scrivi via email, WhatsApp o ci chiami.</p>
+    <ul>
+      <li><strong>Finalità:</strong> rispondere alla tua richiesta e prepararti un preventivo.</li>
+      <li><strong>Base giuridica:</strong> misure precontrattuali adottate su tua richiesta (art. 6, par. 1, lett. b GDPR).</li>
+      <li><strong>Conservazione:</strong> per il tempo necessario a gestire la richiesta e comunque non oltre 24 mesi. Se la richiesta diventa un incarico, i dati sono conservati per la durata del rapporto e poi per 10 anni, come richiesto dalla normativa civilistica e fiscale.</li>
+    </ul>
+    <p>Fornire questi dati non è obbligatorio, ma senza di essi non possiamo risponderti. Ti chiediamo di non inserire nel messaggio dati non necessari, in particolare dati sanitari o giudiziari.</p>
+    <p>I dati che ci affidi per svolgere una pratica (documenti dell'unità, dati del proprietario e simili) sono oggetto di un'informativa specifica che ricevi al momento dell'incarico.</p>
+
+    <h3>Dati di navigazione</h3>
+    <p>I sistemi che fanno funzionare il sito registrano alcuni dati tecnici, come l'indirizzo IP, il browser usato e le pagine richieste. Servono a garantire il funzionamento e la sicurezza del sito (legittimo interesse, art. 6, par. 1, lett. f GDPR) e sono conservati dal fornitore di hosting per un periodo limitato.</p>
+
+    <h3>Statistiche di visita</h3>
+    <p>Solo se lo accetti, usiamo Google Analytics 4 per capire in forma aggregata come viene usato il sito: quante visite riceve, da quali canali, quali pagine sono consultate, quante persone ci contattano. Base giuridica: il tuo consenso (art. 6, par. 1, lett. a GDPR), che puoi revocare in ogni momento.</p>
+
+    <h2>A chi comunichiamo i dati</h2>
+    <p>Non vendiamo né cediamo i tuoi dati. Possono trattarli, per nostro conto e come responsabili del trattamento, i fornitori dei servizi che usiamo:</p>
+    <ul>
+      <li><strong>Aruba S.p.A.</strong>, per l'hosting del sito e la posta elettronica, con server in Italia;</li>
+      <li><strong>Google Ireland Ltd</strong>, per Google Analytics e Google Tag Manager (solo con il tuo consenso) e per i caratteri tipografici del sito (Google Fonts).</li>
+    </ul>
+    <p>Se ci scrivi su WhatsApp, quel servizio è gestito da WhatsApp Ireland Ltd secondo la propria informativa.</p>
+    <p>I dati possono essere comunicati anche a professionisti o autorità quando è necessario per adempiere a un obbligo di legge.</p>
+
+    <h2>Trasferimenti fuori dall'Unione europea</h2>
+    <p>Alcuni servizi di Google possono comportare il trasferimento di dati verso gli Stati Uniti. Il trasferimento avviene sulla base delle garanzie previste dal GDPR: decisione di adeguatezza della Commissione europea (EU-US Data Privacy Framework) e clausole contrattuali standard.</p>
+
+    <h2>Cookie</h2>
+    <p>I cookie sono piccoli file che il sito salva nel tuo browser. Usiamo due tipi di strumenti.</p>
+    <ul>
+      <li><strong>Tecnici, sempre attivi:</strong> servono a far funzionare il sito e a ricordare la tua scelta sui cookie per 6 mesi. Non richiedono consenso.</li>
+      <li><strong>Statistici, solo con consenso:</strong> i cookie di Google Analytics 4 (<span class="mono">_ga</span> e <span class="mono">_ga_*</span>), che durano fino a 2 anni. Abbiamo attivato le impostazioni che limitano i dati raccolti e non li usiamo per pubblicità.</li>
+    </ul>
+    <p>Al primo accesso un banner ti chiede se accettare i cookie statistici. Se li rifiuti o chiudi il banner, non vengono installati. Puoi cambiare idea in qualsiasi momento dal link "Preferenze cookie" in fondo a ogni pagina, oppure cancellando i cookie dalle impostazioni del browser.</p>
+
+    <h2>I tuoi diritti</h2>
+    <p>Puoi chiedere in qualsiasi momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne il trattamento, riceverli in un formato portabile, opporti al trattamento basato sul legittimo interesse e revocare il consenso, senza che questo pregiudichi il trattamento svolto prima della revoca (artt. 15-22 GDPR). Basta scrivere a <a href="mailto:ambra@stedportodiroma.it">ambra@stedportodiroma.it</a>.</p>
+    <p>Se ritieni che il trattamento violi la normativa, puoi presentare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it">garanteprivacy.it</a>).</p>
+
+    <h2>Aggiornamenti</h2>
+    <p>Potremo aggiornare questa informativa, per esempio se aggiungiamo nuovi servizi o strumenti. La versione in vigore è sempre quella pubblicata su questa pagina.</p>
+    <p>Ultimo aggiornamento: 30 novembre 2026.</p>
   </div>
 </section>
 {% endblock %}

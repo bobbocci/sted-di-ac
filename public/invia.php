@@ -79,7 +79,7 @@ try {
         "Nuova richiesta dal sito\n\n" .
         "Nome: {$nome}\nTelefono: {$telefono}\nEmail: {$email}\nPratica: {$praticaLabel}\n\n" .
         "Messaggio:\n{$messaggio}\n\n" .
-        "Consenso privacy: sì\nData: " . date('d/m/Y H:i') . "\n";
+        "Informativa privacy letta: sì\nData: " . date('d/m/Y H:i') . "\n";
 
     $mail->send();
     header('Location: /grazie/', true, 303);

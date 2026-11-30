@@ -38,7 +38,7 @@
         <span class="hint">Tipo di unità, lunghezza, dove è iscritta e cosa vuoi fare.</span>
       </div>
       <div class="hp" aria-hidden="true"><label for="f-web">Non compilare</label><input id="f-web" name="sito_web" tabindex="-1" autocomplete="off"></div>
-      <label class="consent" for="f-privacy"><input id="f-privacy" name="privacy" type="checkbox" value="1" required><span>Ho letto l'<a href="{{ url('privacy/') }}">informativa privacy</a> e acconsento al trattamento dei dati per ricevere il preventivo.</span></label>
+      <label class="consent" for="f-privacy"><input id="f-privacy" name="privacy" type="checkbox" value="1" required><span>Ho letto l'<a href="{{ url('privacy/') }}">informativa privacy</a>.</span></label>
       <div class="form-msg" id="form-msg" hidden></div>
       <div><button class="btn btn-q" type="submit">Invia la richiesta</button></div>
     </form>
@@ -79,7 +79,7 @@
     if (bad.length) {
       e.preventDefault();
       msg.hidden = false;
-      msg.textContent = 'Controlla i campi: nome, telefono, un indirizzo email valido, la descrizione e il consenso privacy sono obbligatori.';
+      msg.textContent = 'Controlla i campi: nome, telefono, un indirizzo email valido, la descrizione e la presa visione dell'informativa privacy sono obbligatori.';
       bad[0].focus();
       return;
     }

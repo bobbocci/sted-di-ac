@@ -39,7 +39,8 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
 
 - Banner cookie: riprendere `public/assets/consent.js` del repo bobbocci/mtc-roma (banner proprio, scelta 6 mesi,
   "Preferenze cookie" nel footer) e spostare lì il caricamento di GTM togliendolo da `base.html`.
-- Informativa privacy e cookie (oggi segnaposto), da approvare con Ambra.
+- Informativa privacy e cookie scritta (titolare Ambra, contatto ambra@stedportodiroma.it, PEC): da approvare con Ambra.
+  Se cambiano strumenti (Ads, remarketing, font locali) va aggiornata. In GA4 impostare conservazione dati 14 mesi.
 - Email ordinaria per il form, contenuti in giallo su bandiera estera e noleggio.
 - `FTP_SERVER_DIR` sulla radice, `config.php` caricato, `online: true`, deploy automatico attivo.
 - Search Console. Google Business Profile creato (categoria "Agenzia pratiche auto e barche", da verificare in sede con video):
