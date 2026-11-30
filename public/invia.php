@@ -18,10 +18,19 @@ if (!is_file(__DIR__ . '/config.php')) {
 }
 $cfg = require __DIR__ . '/config.php';
 
+// Cartella in cui sta il sito: '' in produzione, '/test' nella copia di prova
+$base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+
+function vai(string $percorso): void
+{
+    global $base;
+    header('Location: ' . $base . $percorso, true, 303);
+    exit;
+}
+
 function torna(string $esito): void
 {
-    header('Location: /contatti/?esito=' . $esito . '#preventivo', true, 303);
-    exit;
+    vai('/contatti/?esito=' . $esito . '#preventivo');
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -30,8 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 // Trappola antispam: il campo nascosto deve restare vuoto
 if (!empty($_POST['sito_web'])) {
-    header('Location: /grazie/', true, 303);
-    exit;
+    vai('/grazie/');
 }
 
 $campo = static fn(string $k, int $max): string => mb_substr(trim((string)($_POST[$k] ?? '')), 0, $max);
@@ -81,8 +89,7 @@ try {
         "Data: " . date('d/m/Y H:i') . "\n";
 
     $mail->send();
-    header('Location: /grazie/', true, 303);
-    exit;
+    vai('/grazie/');
 } catch (Exception $e) {
     error_log('Form preventivo: ' . $mail->ErrorInfo);
     torna('errore');
