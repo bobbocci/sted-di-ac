@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Natante all'estero: documenti per Croazia, Grecia, Francia e Corsica | {{ site.nome }}{% endblock %}
+{% block description %}Vuoi portare il gommone o il natante in Croazia, Grecia, Francia o Corsica? Il natante non è iscritto nei registri: prepariamo noi la documentazione per navigare all'estero. Preventivo su misura.{% endblock %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Percorso"><a href="{{ url('') }}">Home</a><span>/</span><a href="{{ url('pratiche-nautiche/') }}">Pratiche nautiche</a><span>/</span><span>Natanti all'estero</span></nav>
+    <h1>Andare all'estero con il natante</h1>
+    <p class="lead">Il natante non è iscritto nei registri e non ha una licenza di navigazione. Per portarlo fuori dall'Italia servono documenti che lo accompagnino a bordo: li prepariamo noi.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="wrap two-col">
+    <div class="content">
+      <section>
+        <h2>Le mete più richieste</h2>
+        <p>Ci chiedono spesso la documentazione per queste mete:</p>
+        <ul class="bandiere">
+          <li><img src="{{ url('static/img/bandiere/hr.svg') }}" width="28" height="21" alt="" loading="lazy"><span>Croazia</span></li>
+          <li><img src="{{ url('static/img/bandiere/gr.svg') }}" width="28" height="21" alt="" loading="lazy"><span>Grecia</span></li>
+          <li><img src="{{ url('static/img/bandiere/fr.svg') }}" width="28" height="21" alt="" loading="lazy"><span>Francia</span></li>
+          <li><img src="{{ url('static/img/bandiere/fr.svg') }}" width="28" height="21" alt="" loading="lazy"><span>Corsica</span></li>
+        </ul>
+        <p>Vai altrove? Chiedici: seguiamo anche le altre destinazioni.</p>
+      </section>
+
+      <section>
+        <h2>A chi serve</h2>
+        <ul class="checklist">
+          <li>Chi ha un gommone o una piccola barca e la porta all'estero per le vacanze</li>
+          <li>Chi raggiunge l'estero via mare partendo dall'Italia</li>
+          <li>Chi trasporta il natante su carrello e lo mette in acqua all'estero</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Come funziona</h2>
+        <ul class="checklist">
+          <li>Ci dici che natante hai e dove vuoi andare</li>
+          <li>Ti indichiamo i documenti che servono nel tuo caso</li>
+          <li>Prepariamo la documentazione da tenere a bordo</li>
+        </ul>
+        <p>Si fa tutto anche a distanza, ovunque ti trovi.</p>
+      </section>
+
+      <section>
+        <h2>Domande frequenti</h2>
+        <div class="faq">
+          <details><summary>Cos'è un natante?</summary><div class="answer"><p>È un'unità da diporto fino a 10 metri di lunghezza non iscritta nei registri: per esempio un gommone o una piccola barca a motore o a vela. Proprio perché non è iscritto, non ha i documenti di un'imbarcazione registrata.</p></div></details>
+          <details><summary>La pratica cambia in base al Paese?</summary><div class="answer"><p>Per le destinazioni più comuni, come Croazia, Grecia, Francia e Corsica, la documentazione che prepariamo è la stessa. Se la tua meta richiede qualcosa in più, te lo diciamo prima della partenza.</p></div></details>
+          <details><summary>Devo venire in ufficio?</summary><div class="answer"><p>Non serve: possiamo gestire tutto a distanza. Se preferisci, ci trovi al Porto Turistico di Roma.</p></div></details>
+        </div>
+      </section>
+    </div>
+
+    <aside class="aside">
+      <div class="scheda">
+        <div class="scheda-head"><span class="flag" aria-hidden="true"></span>Parti tranquillo</div>
+        <div style="padding:1.1rem;display:grid;gap:.9rem">
+          <p>Dicci che natante hai e dove vuoi andare: ti prepariamo i documenti prima della partenza.</p>
+          <a class="btn btn-q" href="{{ url('contatti/') }}?pratica=natanti-estero">Chiedi un preventivo</a>
+          <a class="btn btn-line" href="https://wa.me/{{ site.whatsapp }}">WhatsApp</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+{% set cta_title = "Parti con il natante quest'estate?" %}
+{% include "_cta.html" %}
+{% endblock %}

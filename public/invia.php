@@ -60,6 +60,7 @@ $pratiche = [
     'immatricolazione' => 'Immatricolazione',
     'noleggio' => 'Noleggio e uso commerciale',
     'legale' => 'Consulenza legale',
+    'natanti-estero' => 'Natante all\'estero',
     'licenza' => 'Licenza, certificato di sicurezza, VHF',
     'professionisti' => 'Servizi per cantieri o broker',
     'altri-servizi' => 'Partita IVA, startup o successioni',

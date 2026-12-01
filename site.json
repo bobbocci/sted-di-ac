@@ -70,6 +70,7 @@
     "pratiche-nautiche/": "Pratiche nautiche",
     "pratiche-nautiche/passaggio-di-proprieta/": "Passaggio di proprietà",
     "pratiche-nautiche/bandiera-estera/": "Bandiera estera",
+    "pratiche-nautiche/natanti-estero/": "Natanti all'estero",
     "professionisti/": "Professionisti",
     "consulenza-legale/": "Consulenza legale",
     "chi-siamo/": "Chi siamo",
@@ -94,6 +95,10 @@
     "consulenza-legale/": {
       "nome": "Consulenza legale nautica",
       "descrizione": "Consulenza legale sulla nautica da diporto: compravendite, contratti, vincoli sull'unità, contestazioni, ricorsi contro le sanzioni, sinistri marittimi."
+    },
+    "pratiche-nautiche/natanti-estero/": {
+      "nome": "Documentazione per natanti all'estero",
+      "descrizione": "Documentazione per navigare all'estero con il natante (gommoni e piccole unità non iscritte nei registri): Croazia, Grecia, Francia, Corsica e altre destinazioni."
     }
   }
 }
