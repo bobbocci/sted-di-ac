@@ -266,3 +266,9 @@ a.card:hover h3 { text-decoration: underline; text-decoration-color: var(--q); t
 .cc button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 body.cc-open .mobile-bar { display: none !important; }
 @media (max-width: 720px) { .cc { left: 8px; right: 8px; bottom: 8px; padding: 1.1rem 1rem .9rem; } }
+
+/* Chi siamo: ritratto della titolare sopra la scheda */
+.chi-aside { display: grid; gap: 1.25rem; align-content: start; }
+.ritratto { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.ritratto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.ritratto figcaption { padding: .7rem 1rem; font-size: var(--step--1); color: var(--ink-2); border-top: 4px solid var(--q); }

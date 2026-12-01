@@ -15,8 +15,16 @@
       <p class="lead">{{ site.nome }} è uno studio abilitato come Sportello Telematico del Diportista dal Ministero delle Infrastrutture e dei Trasporti, guidato da {{ site.titolare }}.</p>
       <p>Siamo specializzati in nautica. Abbiamo sede al Porto Turistico di Roma e seguiamo diportisti, cantieri, broker e società di charter in tutta Italia.</p>
       <p>In sede c'è un avvocato specializzato in diritto della navigazione e tributario: quando una pratica tocca contratti, vincoli o contestazioni, la consulenza è nello stesso ufficio.</p>
-      <p><span class="todo">Da inserire: foto di Ambra Crocenzi, anni di attività, breve storia dello studio, recensioni.</span></p>
+      <p><span class="todo">Da inserire: anni di attività, breve storia dello studio, recensioni.</span></p>
     </div>
+    <div class="chi-aside">
+    <figure class="ritratto">
+      <picture>
+        <source srcset="{{ url('static/img/ambra-crocenzi.webp') }}" type="image/webp">
+        <img src="{{ url('static/img/ambra-crocenzi.jpg') }}" width="720" height="900" alt="{{ site.titolare }}, titolare di {{ site.nome }}, nello studio al Porto Turistico di Roma" loading="lazy">
+      </picture>
+      <figcaption>{{ site.titolare }}, titolare dello sportello</figcaption>
+    </figure>
     <aside class="scheda" aria-label="Autorizzazioni">
       <div class="scheda-head"><span class="flag" aria-hidden="true"></span>Autorizzazioni</div>
       <dl>
@@ -27,6 +35,7 @@
       </dl>
       <div class="scheda-foot">Gli sportelli abilitati sono nell'elenco pubblicato dal Ministero.</div>
     </aside>
+    </div>
   </div>
 </section>
 
