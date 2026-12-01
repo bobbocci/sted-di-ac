@@ -21,7 +21,8 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
 - Niente prezzi né tempi di disbrigo: sempre "preventivo su misura".
 - MAI dire che la titolare è avvocato (problemi con l'Ordine). Formula approvata da Ambra: "in sede c'è un avvocato
   specializzato in diritto della navigazione e tributario", senza nome, senza Ordine, senza collegarlo alla titolare.
-  Niente "solo nautica" (ci sono gli altri servizi): usare "specializzati in nautica".
+  Niente "solo nautica" (ci sono gli altri servizi). "Specializzato" resta solo per l'avvocato: per lo studio
+  Ambra non vuole la ripetizione (es. "la nautica è il nostro lavoro di ogni giorno").
 - Bandiera estera (Polonia la più richiesta): tono informativo, mai come scorciatoia per aggirare regole italiane.
 - Professionisti: noleggio/locazione (conversione a uso commerciale, anche privati che fanno charter),
   cantieri (perfezionamento attivo, pratiche doganali), broker (passaggi di proprietà).
