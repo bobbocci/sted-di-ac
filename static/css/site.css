@@ -279,3 +279,8 @@ body.cc-open .mobile-bar { display: none !important; }
 .bandiere li > span { min-width: 0; }
 .bandiere img { width: 28px; height: 21px; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(13,33,49,.12); object-fit: cover; }
 .bandiere em { display: block; width: fit-content; margin-top: .2rem; font-style: normal; font-size: .72rem; font-weight: 600; background: var(--q); color: var(--on-q); padding: .05rem .4rem; border-radius: 3px; }
+
+/* Bandiera estera: slogan procedura express */
+.express { display: flex; align-items: center; gap: .7rem; margin-top: 1rem; padding: .9rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--q); border-radius: var(--radius); }
+.express strong { font-family: var(--font-display); }
+.express small { color: var(--ink-2); font-size: var(--step--1); }

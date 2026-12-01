@@ -20,6 +20,7 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
 ## Regole di contenuto
 
 - Niente prezzi né tempi di disbrigo: sempre "preventivo su misura".
+  Unica eccezione voluta da Ambra (01/12): "Procedura express per la bandiera polacca: pratica in 24 ore" (bandiera-estera).
 - MAI dire che la titolare è avvocato (problemi con l'Ordine). Formula approvata da Ambra: "in sede c'è un avvocato
   specializzato in diritto della navigazione e tributario", senza nome, senza Ordine, senza collegarlo alla titolare.
   Niente "solo nautica" (ci sono gli altri servizi). "Specializzato" resta solo per l'avvocato: per lo studio
