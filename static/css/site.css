@@ -131,10 +131,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .section.on-navy + .section { border-top: 0; }
 
 /* Griglia servizi */
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 @media (max-width: 900px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .cards { grid-template-columns: minmax(0, 1fr); } }
-.card { background: var(--surface); padding: 1.5rem 1.4rem; display: grid; gap: .55rem; align-content: start; text-decoration: none; color: var(--ink); min-width: 0; }
+.card { background: var(--surface); box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line); padding: 1.5rem 1.4rem; display: grid; gap: .55rem; align-content: start; text-decoration: none; color: var(--ink); min-width: 0; }
 .card p { color: var(--ink-2); font-size: .98rem; }
 a.card:hover h3 { text-decoration: underline; text-decoration-color: var(--q); text-decoration-thickness: 2px; }
 .card .more { font-weight: 600; font-size: .92rem; color: var(--link); margin-top: .3rem; }
