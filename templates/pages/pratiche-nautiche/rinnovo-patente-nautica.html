@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Rinnovo patente nautica a Roma: visita medica e pratica in sede | {{ site.nome }}{% endblock %}
+{% block description %}Rinnovo (convalida) della patente nautica a Roma: la visita medica si fa in sede e la pratica è compresa. Ti diciamo quali documenti portare. Preventivo su misura.{% endblock %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Percorso"><a href="{{ url('') }}">Home</a><span>/</span><a href="{{ url('pratiche-nautiche/') }}">Pratiche nautiche</a><span>/</span><span>Rinnovo patente nautica</span></nav>
+    <h1>Rinnovo patente nautica</h1>
+    <p class="lead">Il medico viene da noi: fai la visita e la pratica di convalida nello stesso posto, in un'unica occasione.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="wrap two-col">
+    <div class="content">
+      <section>
+        <h2>Come funziona</h2>
+        <ul class="checklist">
+          <li>Ci scrivi che la tua patente sta per scadere (o è già scaduta)</li>
+          <li>Ti indichiamo il giorno della visita medica in sede e cosa portare</li>
+          <li>Fai la visita e ci consegni i documenti: alla pratica pensiamo noi</li>
+        </ul>
+        <p><span class="todo">Da confermare con Ambra: le visite mediche sono in giorni fissi o su appuntamento?</span></p>
+      </section>
+
+      <section>
+        <h2>Cosa portare</h2>
+        <ul class="checklist">
+          <li>2 foto tessera recenti e identiche (una serve per il certificato medico) <span class="todo">formato da confermare</span></li>
+          <li>Fotocopia firmata di un documento d'identità in corso di validità</li>
+          <li>Fotocopia firmata del codice fiscale o della tessera sanitaria</li>
+          <li>Fotocopia firmata della patente nautica da rinnovare</li>
+          <li>Il modulo di istanza, compilato e firmato: te lo forniamo noi</li>
+          <li>Le marche da bollo: una per il certificato medico e una per l'istanza</li>
+        </ul>
+        <p>Non incollare nulla (foto e marche): assembliamo noi la pratica nel modo corretto.</p>
+      </section>
+
+      <section>
+        <h2>Domande frequenti</h2>
+        <div class="faq">
+          <details><summary>Devo fare la visita proprio da voi?</summary><div class="answer"><p>No, è una comodità. Se preferisci, puoi ottenere il certificato medico per conto tuo e consegnarcelo in originale insieme agli altri documenti.</p></div></details>
+          <details><summary>La mia patente l'ha rilasciata un'altra Capitaneria: cambia qualcosa?</summary><div class="answer"><p>Può cambiare: se la patente è stata rilasciata da una Capitaneria diversa, o se oltre alla convalida ti serve il duplicato per smarrimento o deterioramento, sono previsti tributi e costi aggiuntivi. Scrivici e ti diciamo cosa serve nel tuo caso.</p></div></details>
+          <details><summary>Quanto costa?</summary><div class="answer"><p>Dipende dal tuo caso (per esempio dalla Capitaneria che ha rilasciato la patente): ti facciamo un preventivo su misura prima di cominciare.</p></div></details>
+        </div>
+      </section>
+    </div>
+
+    <aside class="aside">
+      <div class="scheda">
+        <div class="scheda-head"><span class="flag" aria-hidden="true"></span>Patente in scadenza?</div>
+        <div style="padding:1.1rem;display:grid;gap:.9rem">
+          <p>Scrivici la scadenza della tua patente: ti diciamo quando fare la visita e cosa portare.</p>
+          <a class="btn btn-q" href="{{ url('contatti/') }}?pratica=patente">Chiedi un preventivo</a>
+          <a class="btn btn-line" href="https://wa.me/{{ site.whatsapp }}">WhatsApp</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+{% set cta_title = "La tua patente sta per scadere?" %}
+{% include "_cta.html" %}
+{% endblock %}

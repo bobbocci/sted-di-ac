@@ -71,6 +71,7 @@
     "pratiche-nautiche/passaggio-di-proprieta/": "Passaggio di proprietà",
     "pratiche-nautiche/bandiera-estera/": "Bandiera estera",
     "pratiche-nautiche/natanti-estero/": "Natanti all'estero",
+    "pratiche-nautiche/rinnovo-patente-nautica/": "Rinnovo patente nautica",
     "professionisti/": "Professionisti",
     "consulenza-legale/": "Consulenza legale",
     "chi-siamo/": "Chi siamo",
@@ -99,6 +100,10 @@
     "pratiche-nautiche/natanti-estero/": {
       "nome": "Documentazione per natanti all'estero",
       "descrizione": "Documentazione per navigare all'estero con il natante (gommoni e piccole unità non iscritte nei registri): Croazia, Grecia, Francia, Corsica e altre destinazioni."
+    },
+    "pratiche-nautiche/rinnovo-patente-nautica/": {
+      "nome": "Rinnovo patente nautica",
+      "descrizione": "Rinnovo (convalida) della patente nautica con visita medica in sede e pratica compresa."
     }
   }
 }
