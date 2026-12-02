@@ -2,8 +2,9 @@
  * Banner cookie + Google Tag Manager – STED di AC
  * (adattato da public/assets/consent.js del repo bobbocci/mtc-roma)
  *
- * - All'apertura: Consent Mode v2 tutto "denied", poi si carica GTM (i tag aspettano il consenso).
- * - Alla scelta: gtag('consent','update', …) + evento dataLayer 'consent_update'.
+ * - All'apertura: Consent Mode v2 tutto "denied". GTM NON viene caricato: nessuna richiesta a Google prima del consenso.
+ * - GTM si carica solo se i "statistici" sono accettati (scelta salvata o appena fatta).
+ * - Alla scelta: gtag('consent','update', …) + evento dataLayer 'consent_update'. Se si revoca, si cancellano i cookie _ga.
  * - Oggi c'è una sola categoria facoltativa: "statistici" (GA4 → analytics_storage).
  *   Quando si attivano Google Ads o remarketing: aggiungere la categoria marketing (ad_storage),
  *   aumentare VERSION (il banner viene riproposto a tutti) e aggiornare la pagina privacy.
@@ -49,6 +50,22 @@
     if (!state) return;
     gtag('consent', 'update', { analytics_storage: state.stat ? 'granted' : 'denied' });
     window.dataLayer.push({ event: 'consent_update', consent_statistici: state.stat });
+    if (state.stat) loadGTM(); else clearGA();
+  }
+
+  // Revoca: tolgo i cookie di Google Analytics già presenti (_ga, _ga_XXXX), sul sito e sul dominio principale
+  function clearGA() {
+    var host = location.hostname, parts = host.split('.'), domains = [host, '.' + host];
+    if (parts.length > 2) domains.push('.' + parts.slice(-2).join('.'));
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (n === '_ga' || n.indexOf('_ga_') === 0 || n === '_gid') {
+        domains.forEach(function (d) {
+          document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=' + d;
+        });
+        document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+      }
+    });
   }
 
   function loadGTM() {
@@ -115,10 +132,9 @@
     document.body.classList.remove('cc-open');
   }
 
-  // Subito (nell'head): consenso salvato e GTM, così i tag partono con lo stato giusto
+  // Subito (nell'head): se c'è un consenso salvato lo applico (GTM parte solo se i statistici sono accettati)
   state = read();
   if (state) apply();
-  loadGTM();
 
   function init() {
     if (!state) open(false, false);

@@ -12,10 +12,10 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
 - `public/` va copiato nella radice: `invia.php` (form via PHPMailer + SMTP Aruba), `.htaccess`, `lib/PHPMailer/`.
   `config.php` con la password SMTP NON è nel repo: si carica a mano via FTP.
 - Deploy: GitHub Actions `Deploy su Aruba`, FTPS su `ftplnx02.aruba.it`. Per ora SOLO manuale (Run workflow);
-  `FTP_SERVER_DIR` punta alla cartella di test `/test/`. Il push automatico su `main` si attiva dopo il via libera di Ambra.
-  Roberto è d'accordo che Claude lanci lui il deploy su /test/ dopo ogni modifica (`gh workflow run "Deploy su Aruba"`).
+  `FTP_SERVER_DIR` = `/www.stedportodiroma.it/` (sito in produzione, dal 02/12/2026). Nessun ambiente di prova: ogni deploy va online.
+  Roberto è d'accordo che Claude lanci il deploy dopo ogni modifica che lui chiede (`gh workflow run "Deploy su Aruba"`); push automatico non attivo.
 - `"online": false` in `site.json` = noindex su tutto e robots.txt che blocca. Messo `true` il 02/12/2026 (sito online).
-- Testi da confermare: `<span class="todo">` (evidenziati in giallo). Prima del lancio vanno eliminati tutti.
+- Testi da confermare: `<span class="todo">` (evidenziati in giallo): vanno eliminati prima di ogni pubblicazione.
 
 ## Regole di contenuto
 
@@ -33,7 +33,8 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
 ## Tracciamento
 
 - GTM `GTM-M7G25M5W` (account GTM "STED di AC"), caricato da `static/js/consent.js` (banner cookie proprio, da Shaolin):
-  Consent Mode v2 tutto negato, una sola categoria facoltativa "statistici" (analytics_storage), scelta in localStorage
+  Consent Mode v2 tutto negato; GTM si carica SOLO dopo aver accettato i "statistici" (dal 03/12/2026: prima del consenso nessuna richiesta a Google;
+  alla revoca si cancellano i cookie _ga). Una sola categoria facoltativa "statistici" (analytics_storage), scelta in localStorage
   `sted_consent` per 6 mesi, "Preferenze cookie" nel footer. Se arrivano Ads/remarketing: categoria marketing, VERSION+1, privacy.
 - GA4: stream `www.stedportodiroma.it`, ID misurazione `G-L9CSFTD8JX` (configurato in GTM, non nel codice).
 - Eventi dataLayer: `click_to_call` (numero, posizione), `click_whatsapp` (posizione), `consent_update`,
@@ -55,7 +56,7 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
   va tolta da `config.php` dopo il lancio, altrimenti Roberto riceve dati dei clienti non previsti dall'informativa).
   Il `config.php` sul server va aggiornato a mano via FTP (nel repo cambia solo `config.example.php`).
   Il form invia con la casella dedicata info@stedportodiroma.it (smtp_user = from_email), provato il 02/12/2026.
-  Sito caricato sulla radice `/www.stedportodiroma.it/` (`FTP_SERVER_DIR`), ancora `online: false`; cartella `test` da cancellare dopo il lancio.
+  Sito caricato sulla radice `/www.stedportodiroma.it/` (`FTP_SERVER_DIR`).
 - LANCIO fatto il 02/12/2026: sito sulla radice, `online: true`, sitemap inviata in Search Console. Resta: cancellare la cartella `test` dal server,
   togliere bob.bocci@gmail.com da `to_email`. Deploy automatico NON attivo (si lancia a mano su richiesta).
   Se la home mostra una versione vecchia dopo un deploy: svuotare HiSpeed Cache dal pannello Aruba (gestione cache del sito).
