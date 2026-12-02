@@ -36,7 +36,8 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./dist/
-          server-dir: ${{ vars.FTP_SERVER_DIR }}
+          # "/" fa fallire la creazione delle cartelle: per la radice usiamo "./"
+          server-dir: ${{ vars.FTP_SERVER_DIR == '/' && './' || vars.FTP_SERVER_DIR }}
           exclude: |
             **/.git*
             **/.git*/**
