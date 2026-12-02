@@ -14,7 +14,7 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
 - Deploy: GitHub Actions `Deploy su Aruba`, FTPS su `ftplnx02.aruba.it`. Per ora SOLO manuale (Run workflow);
   `FTP_SERVER_DIR` punta alla cartella di test `/test/`. Il push automatico su `main` si attiva dopo il via libera di Ambra.
   Roberto è d'accordo che Claude lanci lui il deploy su /test/ dopo ogni modifica (`gh workflow run "Deploy su Aruba"`).
-- `"online": false` in `site.json` = noindex su tutto e robots.txt che blocca. Al lancio → `true`.
+- `"online": false` in `site.json` = noindex su tutto e robots.txt che blocca. Messo `true` il 02/12/2026 (sito online).
 - Testi da confermare: `<span class="todo">` (evidenziati in giallo). Prima del lancio vanno eliminati tutti.
 
 ## Regole di contenuto
