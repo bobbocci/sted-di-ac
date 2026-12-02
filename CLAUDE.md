@@ -45,9 +45,9 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
 
 ## Da fare prima del lancio
 
-- In GA4 segnare come eventi chiave generate_lead / click_to_call / click_whatsapp (Amministrazione → Eventi →
-  Eventi recenti, stella). Fatto il 30/11: GTM versione 3 con DLV - pratica; GA4 dimensione personalizzata Pratica,
-  conservazione 14 mesi, Google Signals spento. Il 30/11 in GA4 ci sono 3 eventi di prova (uno per tipo).
+- GA4 (proprietà "STED di AC", ID 566248317, account 417700957): eventi chiave click_to_call, click_whatsapp, generate_lead già con la stella
+  (verificato il 02/12/2026). Fatto il 30/11: GTM versione 3 con DLV - pratica; dimensione personalizzata Pratica,
+  conservazione 14 mesi, Google Signals spento. Attenzione: nello stesso login GA4 ci sono altri clienti (es. "Fabio GA4"): controllare sempre il nome.
 - Informativa privacy e cookie approvata da Ambra il 02/12/2026 (titolare Ambra, contatto ambra@stedportodiroma.it, PEC).
   Se cambiano strumenti (Ads, remarketing, font locali) va aggiornata.
 - Testi: nessun contenuto in giallo rimasto (02/12/2026, Ambra ha validato tutto).
@@ -56,9 +56,11 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
   Il `config.php` sul server va aggiornato a mano via FTP (nel repo cambia solo `config.example.php`).
   Il form invia con la casella dedicata info@stedportodiroma.it (smtp_user = from_email), provato il 02/12/2026.
   Sito caricato sulla radice `/www.stedportodiroma.it/` (`FTP_SERVER_DIR`), ancora `online: false`; cartella `test` da cancellare dopo il lancio.
-- `FTP_SERVER_DIR` sulla radice, `config.php` caricato, `online: true`, deploy automatico attivo.
+- LANCIO fatto il 02/12/2026: sito sulla radice, `online: true`, sitemap inviata in Search Console. Resta: cancellare la cartella `test` dal server,
+  togliere bob.bocci@gmail.com da `to_email`. Deploy automatico NON attivo (si lancia a mano su richiesta).
+  Se la home mostra una versione vecchia dopo un deploy: svuotare HiSpeed Cache dal pannello Aruba (gestione cache del sito).
 - Search Console: proprietà Dominio `stedportodiroma.it` verificata il 30/11/2026 (account bob.bocci@gmail.com, record TXT
-  google-site-verification su DNS Aruba: non rimuoverlo). Al lancio inviare `https://www.stedportodiroma.it/sitemap.xml`.
+  google-site-verification su DNS Aruba: non rimuoverlo). Sitemap `https://www.stedportodiroma.it/sitemap.xml` inviata il 02/12/2026.
 - Google Business Profile LIVE dal 02/12/2026 (categoria "Agenzia pratiche auto e barche"); link breve già in `site.json` → `sameAs`.
   Lo sportello ha aperto da pochi mesi: niente anni di attività né storia. Appena ci sono recensioni su GBP, embedderle in Chi siamo.
 
