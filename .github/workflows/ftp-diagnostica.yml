@@ -4,15 +4,6 @@ jobs:
   prova:
     runs-on: ubuntu-latest
     steps:
-      - name: Elenco radice
+      - name: Contenuto della cartella del sito (anche file nascosti)
         run: |
-          curl -sS --ssl-reqd --ftp-pasv -u "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" "ftp://ftplnx02.aruba.it/" -l || true
-      - name: Percorso corrente
-        run: |
-          curl -sS --ssl-reqd -u "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" "ftp://ftplnx02.aruba.it/" -Q "PWD" -o /dev/null -v 2>&1 | grep -i "257\|PWD" || true
-      - name: Crea e togli una cartella di prova
-        run: |
-          U="${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}"
-          curl -sS --ssl-reqd -u "$U" "ftp://ftplnx02.aruba.it/" -Q "MKD _prova_claude" -o /dev/null -v 2>&1 | grep -E "^< (257|550|5)" || true
-          curl -sS --ssl-reqd -u "$U" "ftp://ftplnx02.aruba.it/" -l | grep -i prova || echo "cartella di prova NON presente"
-          curl -sS --ssl-reqd -u "$U" "ftp://ftplnx02.aruba.it/" -Q "RMD _prova_claude" -o /dev/null -v 2>&1 | grep -E "^< (250|550)" || true
+          curl -sS --ssl-reqd -u "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" "ftp://ftplnx02.aruba.it/www.stedportodiroma.it/" -Q "-LIST -a" | awk '{print $1, $NF}'
