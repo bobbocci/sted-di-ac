@@ -54,6 +54,8 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
 - Form: `to_email` in `config.php` può essere un elenco: ambra@stedportodiroma.it + bob.bocci@gmail.com (copia per Roberto, SOLO per i test:
   va tolta da `config.php` dopo il lancio, altrimenti Roberto riceve dati dei clienti non previsti dall'informativa).
   Il `config.php` sul server va aggiornato a mano via FTP (nel repo cambia solo `config.example.php`).
+  Il form invia con la casella dedicata info@stedportodiroma.it (smtp_user = from_email), provato il 02/12/2026.
+  Sito caricato sulla radice `/www.stedportodiroma.it/` (`FTP_SERVER_DIR`), ancora `online: false`; cartella `test` da cancellare dopo il lancio.
 - `FTP_SERVER_DIR` sulla radice, `config.php` caricato, `online: true`, deploy automatico attivo.
 - Search Console: proprietà Dominio `stedportodiroma.it` verificata il 30/11/2026 (account bob.bocci@gmail.com, record TXT
   google-site-verification su DNS Aruba: non rimuoverlo). Al lancio inviare `https://www.stedportodiroma.it/sitemap.xml`.
