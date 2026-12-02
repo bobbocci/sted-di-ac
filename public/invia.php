@@ -82,7 +82,9 @@ try {
     $mail->CharSet    = 'UTF-8';
 
     $mail->setFrom($cfg['from_email'], 'Sito STED di AC');
-    $mail->addAddress($cfg['to_email']);
+    foreach ((array)$cfg['to_email'] as $destinatario) {
+        $mail->addAddress($destinatario);
+    }
     $mail->addReplyTo($email, $nome);
     $mail->Subject = 'Richiesta preventivo: ' . $praticaLabel . ' - ' . $nome;
     $mail->Body =

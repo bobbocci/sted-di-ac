@@ -8,5 +8,6 @@ return [
     'smtp_user'   => 'info@stedportodiroma.it',
     'smtp_pass'   => 'PASSWORD-DELLA-CASELLA',
     'from_email'  => 'info@stedportodiroma.it',
-    'to_email'    => 'ambra@stedportodiroma.it',
+    // Destinatari delle richieste: uno o più indirizzi.
+    'to_email'    => ['ambra@stedportodiroma.it', 'bob.bocci@gmail.com'],
 ];
