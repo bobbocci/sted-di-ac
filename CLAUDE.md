@@ -54,8 +54,8 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
 - `FTP_SERVER_DIR` sulla radice, `config.php` caricato, `online: true`, deploy automatico attivo.
 - Search Console: proprietà Dominio `stedportodiroma.it` verificata il 30/11/2026 (account bob.bocci@gmail.com, record TXT
   google-site-verification su DNS Aruba: non rimuoverlo). Al lancio inviare `https://www.stedportodiroma.it/sitemap.xml`.
-- Google Business Profile creato (categoria "Agenzia pratiche auto e barche", da verificare in sede con video):
-  dopo la verifica aggiungere il link della scheda in `site.json` → `sameAs`.
+- Google Business Profile LIVE dal 02/12/2026 (categoria "Agenzia pratiche auto e barche"); link breve già in `site.json` → `sameAs`.
+  Lo sportello ha aperto da pochi mesi: niente anni di attività né storia. Appena ci sono recensioni su GBP, embedderle in Chi siamo.
 
 ## SEO tecnica
 
