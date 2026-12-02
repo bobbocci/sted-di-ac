@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% block title %}Natante all'estero: documenti per Croazia, Grecia, Francia e Corsica | {{ site.nome }}{% endblock %}
-{% block description %}Vuoi portare il gommone o il natante in Croazia, Grecia, Francia o Corsica? Il natante non è iscritto nei registri: prepariamo noi la documentazione per navigare all'estero. Preventivo su misura.{% endblock %}
+{% block description %}Vuoi portare il gommone o il natante in Croazia, Grecia, Francia o Corsica? Per navigare in acque straniere con un natante non immatricolato serve l'attestazione di possesso e nazionalità: la rilasciamo e autentichiamo noi. Preventivo su misura.{% endblock %}
 {% block main %}
 <div class="page-head">
   <div class="wrap">
     <nav class="crumbs" aria-label="Percorso"><a href="{{ url('') }}">Home</a><span>/</span><a href="{{ url('pratiche-nautiche/') }}">Pratiche nautiche</a><span>/</span><span>Natanti all'estero</span></nav>
     <h1>Andare all'estero con il natante</h1>
-    <p class="lead">Il natante non è iscritto nei registri e non ha una licenza di navigazione. Per portarlo fuori dall'Italia servono documenti che lo accompagnino a bordo: li prepariamo noi.</p>
+    <p class="lead">Il natante non è iscritto nei registri. Per navigare in acque territoriali straniere serve l'attestazione di possesso e nazionalità: la rilascia e la autentica lo sportello STED.</p>
   </div>
 </div>
 
@@ -15,7 +15,7 @@
     <div class="content">
       <section>
         <h2>Le mete più richieste</h2>
-        <p>Ci chiedono spesso la documentazione per queste mete:</p>
+        <p>Ci chiedono spesso l'attestazione per queste mete:</p>
         <ul class="bandiere">
           <li><img src="{{ url('static/img/bandiere/hr.svg') }}" width="28" height="21" alt="" loading="lazy"><span>Croazia</span></li>
           <li><img src="{{ url('static/img/bandiere/gr.svg') }}" width="28" height="21" alt="" loading="lazy"><span>Grecia</span></li>
@@ -36,20 +36,67 @@
 
       <section>
         <h2>Come funziona</h2>
+        <p>L'attestazione è prevista dall'art. 27, comma 2-bis, del Codice della nautica da diporto e dal D.M. 2 maggio 2024. La procedura ha più passaggi, e li seguiamo noi:</p>
         <ul class="checklist">
-          <li>Ci dici che natante hai e dove vuoi andare</li>
-          <li>Ti indichiamo i documenti che servono nel tuo caso</li>
-          <li>Prepariamo la documentazione da tenere a bordo</li>
+          <li><span>Richiesta della <strong>DCI</strong> (Dichiarazione di Costruzione o Importazione)</span></li>
+          <li><span>Versamento dei tributi dovuti</span></li>
+          <li><span>Compilazione del <strong>modello ministeriale</strong>, con gli estremi della DCI e i dati dell'unità</span></li>
+          <li><span><strong>Autentica della firma</strong> del proprietario, di persona allo sportello</span></li>
         </ul>
-        <p>Si fa tutto anche a distanza, ovunque ti trovi.</p>
       </section>
+
+      <section>
+        <h2>Documenti da portare</h2>
+        <p>Prima di iniziare ti confermiamo l'elenco esatto per il tuo natante.</p>
+
+        <h3>Del proprietario</h3>
+        <ul class="checklist">
+          <li>Documento d'identità in corso di validità (fronte e retro)</li>
+          <li>Codice fiscale o tessera sanitaria</li>
+        </ul>
+
+        <h3>Di proprietà dell'unità</h3>
+        <p>Uno tra questi:</p>
+        <ul class="checklist">
+          <li>Fattura di acquisto</li>
+          <li>Atto di vendita</li>
+        </ul>
+        <p>Non hai né l'una né l'altro? Portaci i dati completi del venditore, la data e il luogo dell'acquisto: predisponiamo in sede la dichiarazione sostitutiva di atto di notorietà (D.P.R. 445/2000).</p>
+
+        <h3>Tecnici dello scafo</h3>
+        <p><strong>Se il natante è marcato CE</strong> (immesso sul mercato dal 17 giugno 1998 in poi):</p>
+        <ul class="checklist">
+          <li>Dichiarazione di conformità CE rilasciata dal costruttore, con il codice identificativo WIN/CIN</li>
+        </ul>
+        <p><strong>Se il natante non è marcato CE</strong> (prima del 17 giugno 1998), uno tra:</p>
+        <ul class="checklist">
+          <li>Certificato di omologazione del prototipo o attestazione di idoneità di un Organismo tecnico notificato</li>
+          <li>Estratto del registro di un Paese UE, se era già registrato all'estero</li>
+          <li>Eventuale estratto R.I.D., se l'unità era in passato immatricolata in Italia e poi cancellata</li>
+        </ul>
+
+        <h3>Del motore (o dei motori)</h3>
+        <ul class="checklist">
+          <li>Certificato di potenza, o dichiarazione di potenza, originale di ciascun motore a bordo</li>
+        </ul>
+      </section>
+
+      <div class="note">
+        <h3>Cosa devi sapere prima di partire</h3>
+        <ul class="checklist">
+          <li><span><strong>Resta un natante.</strong> L'attestazione dimostra la nazionalità italiana alle autorità straniere, ma non trasforma il natante in imbarcazione: valgono i limiti dei natanti, cioè al massimo 12 miglia dalla costa.</span></li>
+          <li><span><strong>Verifica il Paese di destinazione.</strong> La procedura nasce da una norma italiana: prima di partire controlla che lo Stato estero (per esempio Croazia, Slovenia, Francia, Grecia) riconosca l'attestazione e rispetti gli adempimenti locali, come vignette, tasse di soggiorno, dotazioni di sicurezza o patenti richieste.</span></li>
+          <li><span><strong>Oltre le 12 miglia?</strong> Se vuoi navigare più lontano, o evitare contestazioni doganali e amministrative nei Paesi extra-UE, la strada definitiva è l'iscrizione volontaria nell'ATCN, cioè l'immatricolazione come imbarcazione da diporto. Ne parliamo volentieri.</span></li>
+        </ul>
+      </div>
 
       <section>
         <h2>Domande frequenti</h2>
         <div class="faq">
           <details><summary>Cos'è un natante?</summary><div class="answer"><p>È un'unità da diporto fino a 10 metri di lunghezza non iscritta nei registri: per esempio un gommone o una piccola barca a motore o a vela. Proprio perché non è iscritto, non ha i documenti di un'imbarcazione registrata.</p></div></details>
-          <details><summary>La pratica cambia in base al Paese?</summary><div class="answer"><p>Per le destinazioni più comuni, come Croazia, Grecia, Francia e Corsica, la documentazione che prepariamo è la stessa. Se la tua meta richiede qualcosa in più, te lo diciamo prima della partenza.</p></div></details>
-          <details><summary>Devo venire in ufficio?</summary><div class="answer"><p>Non serve: possiamo gestire tutto a distanza. Se preferisci, ci trovi al Porto Turistico di Roma.</p></div></details>
+          <details><summary>L'attestazione vale in tutti i Paesi?</summary><div class="answer"><p>Non possiamo garantirlo: la procedura nasce da una norma italiana, e ogni Stato decide se riconoscerla. Prima di partire verifica con il Paese di destinazione, e se ti serve ti aiutiamo a capire cosa controllare.</p></div></details>
+          <details><summary>Fino a dove posso navigare con l'attestazione?</summary><div class="answer"><p>Il natante resta un natante: massimo 12 miglia dalla costa. Per andare oltre serve l'immatricolazione come imbarcazione da diporto.</p></div></details>
+          <details><summary>Devo venire in ufficio?</summary><div class="answer"><p>Sì, almeno per la firma: il proprietario deve presentarsi di persona allo sportello per l'autentica. Ci trovi al Porto Turistico di Roma.</p></div></details>
         </div>
       </section>
     </div>
@@ -58,7 +105,7 @@
       <div class="scheda">
         <div class="scheda-head"><span class="flag" aria-hidden="true"></span>Parti tranquillo</div>
         <div style="padding:1.1rem;display:grid;gap:.9rem">
-          <p>Dicci che natante hai e dove vuoi andare: ti prepariamo i documenti prima della partenza.</p>
+          <p>Dicci che natante hai e dove vuoi andare: ti diciamo cosa serve e ti prepariamo l'attestazione prima della partenza.</p>
           <a class="btn btn-q" href="{{ url('contatti/') }}?pratica=natanti-estero">Chiedi un preventivo</a>
           <a class="btn btn-line" href="https://wa.me/{{ site.whatsapp }}">WhatsApp</a>
         </div>
