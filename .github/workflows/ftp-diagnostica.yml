@@ -1,9 +1,0 @@
-name: FTP diagnostica (temporaneo)
-on: workflow_dispatch
-jobs:
-  prova:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Contenuto della cartella del sito (anche file nascosti)
-        run: |
-          curl -sS --ssl-reqd -u "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" "ftp://ftplnx02.aruba.it/www.stedportodiroma.it/" -Q "-LIST -a" | awk '{print $1, $NF}'
