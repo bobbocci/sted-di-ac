@@ -48,9 +48,11 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
 - In GA4 segnare come eventi chiave generate_lead / click_to_call / click_whatsapp (Amministrazione → Eventi →
   Eventi recenti, stella). Fatto il 30/11: GTM versione 3 con DLV - pratica; GA4 dimensione personalizzata Pratica,
   conservazione 14 mesi, Google Signals spento. Il 30/11 in GA4 ci sono 3 eventi di prova (uno per tipo).
-- Informativa privacy e cookie scritta (titolare Ambra, contatto ambra@stedportodiroma.it, PEC): da approvare con Ambra.
+- Informativa privacy e cookie approvata da Ambra il 02/12/2026 (titolare Ambra, contatto ambra@stedportodiroma.it, PEC).
   Se cambiano strumenti (Ads, remarketing, font locali) va aggiornata.
-- Email ordinaria per il form, contenuti in giallo su bandiera estera e noleggio.
+- Testi: nessun contenuto in giallo rimasto (02/12/2026, Ambra ha validato tutto).
+- Form: le email vanno ad ambra@stedportodiroma.it (`to_email`). Il `config.php` sul server va aggiornato a mano via FTP
+  (nel repo è cambiato solo `config.example.php`).
 - `FTP_SERVER_DIR` sulla radice, `config.php` caricato, `online: true`, deploy automatico attivo.
 - Search Console: proprietà Dominio `stedportodiroma.it` verificata il 30/11/2026 (account bob.bocci@gmail.com, record TXT
   google-site-verification su DNS Aruba: non rimuoverlo). Al lancio inviare `https://www.stedportodiroma.it/sitemap.xml`.
