@@ -51,7 +51,8 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
 - Informativa privacy e cookie approvata da Ambra il 02/12/2026 (titolare Ambra, contatto ambra@stedportodiroma.it, PEC).
   Se cambiano strumenti (Ads, remarketing, font locali) va aggiornata.
 - Testi: nessun contenuto in giallo rimasto (02/12/2026, Ambra ha validato tutto).
-- Form: `to_email` in `config.php` può essere un elenco: ambra@stedportodiroma.it + bob.bocci@gmail.com (copia per Roberto).
+- Form: `to_email` in `config.php` può essere un elenco: ambra@stedportodiroma.it + bob.bocci@gmail.com (copia per Roberto, SOLO per i test:
+  va tolta da `config.php` dopo il lancio, altrimenti Roberto riceve dati dei clienti non previsti dall'informativa).
   Il `config.php` sul server va aggiornato a mano via FTP (nel repo cambia solo `config.example.php`).
 - `FTP_SERVER_DIR` sulla radice, `config.php` caricato, `online: true`, deploy automatico attivo.
 - Search Console: proprietà Dominio `stedportodiroma.it` verificata il 30/11/2026 (account bob.bocci@gmail.com, record TXT
