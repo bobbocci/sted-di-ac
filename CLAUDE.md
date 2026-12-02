@@ -49,7 +49,7 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
   (verificato il 02/12/2026). Fatto il 30/11: GTM versione 3 con DLV - pratica; dimensione personalizzata Pratica,
   conservazione 14 mesi, Google Signals spento. Attenzione: nello stesso login GA4 ci sono altri clienti (es. "Fabio GA4"): controllare sempre il nome.
 - Informativa privacy e cookie approvata da Ambra il 02/12/2026 (titolare Ambra, contatto ambra@stedportodiroma.it, PEC).
-  Se cambiano strumenti (Ads, remarketing, font locali) va aggiornata.
+  Se cambiano strumenti (Ads, remarketing) va aggiornata. Font ospitati sul sito dal 03/12/2026 (static/fonts, niente Google Fonts).
 - Testi: nessun contenuto in giallo rimasto (02/12/2026, Ambra ha validato tutto).
 - Form: `to_email` in `config.php` può essere un elenco: ambra@stedportodiroma.it + bob.bocci@gmail.com (copia per Roberto, SOLO per i test:
   va tolta da `config.php` dopo il lancio, altrimenti Roberto riceve dati dei clienti non previsti dall'informativa).
