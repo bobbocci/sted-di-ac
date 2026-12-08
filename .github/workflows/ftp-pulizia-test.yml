@@ -1,0 +1,26 @@
+name: Cancella cartella test (temporaneo)
+on: workflow_dispatch
+jobs:
+  pulizia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FTP_USER: ${{ secrets.FTP_USERNAME }}
+      FTP_PASS: ${{ secrets.FTP_PASSWORD }}
+    steps:
+      - name: Installa lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Cancella /www.stedportodiroma.it/test e mostra la radice
+        run: |
+          lftp -u "$FTP_USER,$FTP_PASS" ftplnx02.aruba.it <<'EOF'
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set cmd:fail-exit true
+          cd /www.stedportodiroma.it
+          echo "--- prima ---"
+          cls -1a
+          rm -r test
+          echo "--- dopo ---"
+          cls -1a
+          bye
+          EOF
