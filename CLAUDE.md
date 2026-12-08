@@ -57,8 +57,8 @@ rispondi in italiano, fai tu le modifiche e il push, spiega in modo semplice cos
   Il `config.php` sul server va aggiornato a mano via FTP (nel repo cambia solo `config.example.php`).
   Il form invia con la casella dedicata info@stedportodiroma.it (smtp_user = from_email), provato il 02/12/2026.
   Sito caricato sulla radice `/www.stedportodiroma.it/` (`FTP_SERVER_DIR`).
-- LANCIO fatto il 02/12/2026: sito sulla radice, `online: true`, sitemap inviata in Search Console. Resta: cancellare la cartella `test` dal server,
-  togliere bob.bocci@gmail.com da `to_email`. Deploy automatico NON attivo (si lancia a mano su richiesta).
+- LANCIO fatto il 02/12/2026: sito sulla radice, `online: true`, sitemap inviata in Search Console. Cartella `test` non più sul server (verificato 08/12/2026: /test/ risponde 404).
+  Resta: togliere bob.bocci@gmail.com da `to_email`. Deploy automatico NON attivo (si lancia a mano su richiesta).
   Se la home mostra una versione vecchia dopo un deploy: svuotare HiSpeed Cache dal pannello Aruba (gestione cache del sito).
 - Search Console: proprietà Dominio `stedportodiroma.it` verificata il 30/11/2026 (account bob.bocci@gmail.com, record TXT
   google-site-verification su DNS Aruba: non rimuoverlo). Sitemap `https://www.stedportodiroma.it/sitemap.xml` inviata il 02/12/2026.
